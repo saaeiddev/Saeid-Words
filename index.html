@@ -693,7 +693,16 @@
       {id:"18",fa:"مادر",en:"Mother",category:"life",defFa:"اولین خانه، امن‌ترین صدا و عشقی که حتی وقتی کلمات کم می‌آرن، حضورش همه‌چیز رو توضیح می‌ده.",defEn:"The first home, the safest voice, and a love whose presence says everything when words fall short."},
       {id:"19",fa:"زندگی",en:"Life",category:"life",defFa:"فرصتی برای تجربه کردن، ساختن، اشتباه کردن، دوست داشتن و هر بار با نگاهی تازه شروع کردن.",defEn:"A chance to experience, create, make mistakes, love, and begin again each time with a different way of seeing."},
       {id:"20",fa:"پیتزا",en:"Pizza",category:"everyday",defFa:"یک اختراع خوشمزه که ثابت می‌کنه شادی گاهی می‌تونه گرد، گرم و پر از پنیر باشه.",defEn:"A delicious invention proving that happiness can sometimes be round, warm, and covered in cheese."},
-      {id:"21",fa:"اینترنت",en:"Internet",category:"tech",defFa:"پنجره‌ای بی‌انتها به دانستن، ارتباط و کشف؛ جایی که فاصله‌ها کوتاه و ایده‌ها جهانی می‌شن.",defEn:"An endless window to knowledge, connection, and discovery — where distances shrink and ideas become global."}
+      {id:"21",fa:"اینترنت",en:"Internet",category:"tech",defFa:"پنجره‌ای بی‌انتها به دانستن، ارتباط و کشف؛ جایی که فاصله‌ها کوتاه و ایده‌ها جهانی می‌شن.",defEn:"An endless window to knowledge, connection, and discovery — where distances shrink and ideas become global."},
+      {id:"22",fa:"بازی",en:"Video Game",category:"everyday",defFa:"جهانی که توش می‌تونم هر کاراکتری باشم و زندگی‌ای دیگه و جهانی دیگه رو تجربه کنم.",defEn:"A world where I can become any character and experience another life in another universe."},
+      {id:"23",fa:"نوستالژی",en:"Nostalgia",category:"life",defFa:"کودکی، روزهای خوش و بی‌دغدغه، شوخی و خنده و دنیایی پر از رنگ، تازگی و کشف.",defEn:"Childhood, carefree happy days, jokes and laughter, and a world full of color, freshness, and discovery."},
+      {id:"24",fa:"پلی‌استیشن",en:"PlayStation",category:"everyday",defFa:"بیدار موندن تا خود صبح، پیتزا و نوشابه و غرق شدن در لذت بازی؛ خاطره‌ای که با رفاقت و هیجان گره خورده.",defEn:"Staying up until sunrise, pizza and soda, and getting lost in the joy of gaming — a memory tied to friendship and excitement."},
+      {id:"25",fa:"ایکس‌باکس",en:"Xbox",category:"tech",defFa:"خاطره‌ی اولین تجربه‌ی ویدیوگیم من با GTA IV؛ شروع یک دلبستگی جدی به جهان بازی‌ها.",defEn:"The memory of my first video-game experience with GTA IV — the beginning of a lasting love for gaming worlds."},
+      {id:"26",fa:"ویندوز",en:"Windows",category:"tech",defFa:"جهان دیجیتال و کامپیوتری من؛ جایی که توش آزادم هر چیزی رو که توی ذهنم دارم خلق کنم.",defEn:"My digital and computer world — a place where I am free to create anything I can imagine."},
+      {id:"27",fa:"انیمیشن",en:"Animation",category:"art",defFa:"فرصت زندگی کردن و زیستن با کاراکترهایی که از بچگی باهاشون بزرگ شدیم؛ جهانی که خیال رو به خاطره تبدیل می‌کنه.",defEn:"A chance to live alongside the characters we grew up with — a world that turns imagination into memory."},
+      {id:"28",fa:"دوبله",en:"Dubbing",category:"art",defFa:"صداهای جادویی هنرمندانی که ما رو بزرگ کردن و خاطرات شیرین کودکیمون رو ساختن؛ صداهایی که هنوز هم بوی خاطره می‌دن.",defEn:"The magical voices of artists who helped raise us and shaped our sweetest childhood memories — voices that still sound like home."},
+      {id:"29",fa:"بابا",en:"Dad",category:"life",defFa:"قهرمان زندگی من؛ مرد بزرگ و تکیه‌گاهی که معنای قدرت، مهربانی و مسئولیت رو برام زنده می‌کنه.",defEn:"The hero of my life — a great man and a source of strength who embodies courage, kindness, and responsibility to me."},
+      {id:"30",fa:"ممه",en:"Boobs",category:"life",defFa:"یک علاقه‌ی کاملاً بی‌پرده و شوخ‌طبعانه؛ از آن چیزهایی که ظاهراً حسابی دوستشون دارم!",defEn:"An entirely unapologetic, cheeky affection — apparently, something I really, really love!"}
     ];
 
     const ui = {
@@ -745,7 +754,13 @@
     function loadWords() {
       try {
         const saved = JSON.parse(localStorage.getItem("saeidWordsCollection") || "null");
-        return Array.isArray(saved) && saved.length ? saved : starterWords.slice();
+        if (!Array.isArray(saved) || !saved.length) return starterWords.slice();
+        // Keep a visitor's existing edits and custom entries, while adding new built-in words.
+        const savedById = new Map(saved.map(function(item) { return [item.id, item]; }));
+        const mergedDefaults = starterWords.map(function(item) { return savedById.get(item.id) || item; });
+        const defaultIds = new Set(starterWords.map(function(item) { return item.id; }));
+        const customEntries = saved.filter(function(item) { return !defaultIds.has(item.id); });
+        return mergedDefaults.concat(customEntries);
       } catch (_) { return starterWords.slice(); }
     }
     function persistWords() {
