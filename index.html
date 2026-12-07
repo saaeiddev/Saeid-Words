@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ee">
+  <meta name="theme-color" content="#fff8f1">
   <meta name="description" content="Saeid-Words — a personal, bilingual dictionary of words and the meanings I give them.">
   <title>Saeid-Words — واژه‌ها، به روایت من</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -542,6 +542,232 @@
       .word-card,.primary-btn,.add-word-btn { transition:none; }
     }
 
+  
+    /* ── SUNNY PALETTE: warm, playful, and full of light ── */
+    :root {
+      --paper:#fff8f1;
+      --surface:rgba(255,255,255,.82);
+      --ink:#29243c;
+      --muted:#77738a;
+      --line:rgba(91,79,118,.14);
+      --accent:#ef7968;
+      --accent-soft:rgba(239,121,104,.14);
+      --dark:#57436f;
+      --shadow:0 28px 90px rgba(89,67,103,.16);
+      --cyan:#39bdb7;
+      --pink:#ed8eaf;
+      --gold:#f3bd58;
+    }
+    html { background:var(--paper); }
+    body {
+      background:
+        radial-gradient(ellipse at 82% 7%,rgba(255,193,128,.34),transparent 34%),
+        radial-gradient(ellipse at 13% 38%,rgba(116,218,210,.25),transparent 34%),
+        radial-gradient(ellipse at 67% 88%,rgba(194,167,255,.24),transparent 38%),
+        #fff8f1;
+      color:var(--ink);
+    }
+    body:before {
+      opacity:.44;
+      background-image:linear-gradient(rgba(111,91,131,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(111,91,131,.055) 1px,transparent 1px);
+      mask-image:linear-gradient(to bottom,black,transparent 82%);
+    }
+    body:after {
+      background:radial-gradient(circle at center,transparent 60%,rgba(255,221,197,.24) 100%);
+    }
+    .topbar {
+      border-bottom-color:rgba(105,83,130,.13);
+      background:rgba(255,250,245,.76);
+      box-shadow:0 8px 30px rgba(122,91,103,.035);
+    }
+    .brand-mark {
+      background:linear-gradient(145deg,#ffd16d,#f28a70 58%,#62ccc2);
+      color:#3e2945;
+      box-shadow:0 0 26px rgba(239,121,104,.18);
+      border-color:rgba(255,255,255,.84);
+    }
+    .brand-name { color:#3d3150; }
+    .brand-name span { color:var(--accent); }
+    .nav { color:#777087; }
+    .nav a:hover { color:#e96e61; }
+    .lang-btn,.icon-btn {
+      color:#574b6a; border-color:rgba(105,83,130,.18);
+      background:rgba(255,255,255,.65);
+    }
+    .lang-btn:hover,.icon-btn:hover { border-color:var(--cyan); background:#e9fbf7; }
+    .add-word-btn {
+      border-color:rgba(57,189,183,.42);
+      background:linear-gradient(120deg,rgba(255,209,109,.23),rgba(239,121,104,.12),rgba(57,189,183,.14));
+      color:#4d405d;
+      box-shadow:inset 0 0 18px rgba(255,255,255,.56),0 5px 16px rgba(112,91,134,.06);
+    }
+    .add-word-btn:hover { border-color:#39bdb7; box-shadow:0 0 22px rgba(57,189,183,.18); }
+    .three-stage { opacity:.9; }
+    .stage-grid-glow {
+      opacity:.75;
+      background:radial-gradient(ellipse at 72% 45%,rgba(255,177,128,.2),transparent 42%),
+                 radial-gradient(ellipse at 82% 65%,rgba(57,189,183,.19),transparent 34%);
+    }
+    .stage-caption { color:rgba(92,78,119,.46); }
+    .stage-caption:before { background:linear-gradient(90deg,#ef7968,#39bdb7); }
+    .eyebrow { color:#2faeaa; }
+    .eyebrow:before { background:linear-gradient(90deg,#39bdb7,#ef7968); }
+    .hero h1 {
+      color:#302840;
+      text-shadow:0 8px 45px rgba(226,157,122,.12);
+    }
+    .hero h1 em {
+      background:linear-gradient(100deg,#ed786c 4%,#a28bea 48%,#36bdb6 88%,#f0b955 100%);
+      color:transparent; -webkit-background-clip:text; background-clip:text;
+      filter:drop-shadow(0 6px 20px rgba(223,130,116,.15));
+    }
+    .hero-lead { color:#716a7e; }
+    .hero-en { color:#9990a1; }
+    .primary-btn {
+      background:linear-gradient(110deg,#ffca69,#f18b72 52%,#55c9bd);
+      color:#3d2c49;
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:0 9px 28px rgba(226,139,112,.2),inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .primary-btn:hover { box-shadow:0 14px 36px rgba(226,139,112,.26); }
+    .quiet-btn {
+      color:#685e79; border-color:rgba(112,91,139,.2);
+      background:rgba(255,255,255,.57); backdrop-filter:blur(12px);
+    }
+    .quiet-btn:hover { color:#3e304f; background:rgba(255,255,255,.92); border-color:rgba(57,189,183,.5); }
+    .hero-footnote { color:#948a9b; }
+    .footnote-dot { background:#ef7968; box-shadow:0 0 13px rgba(239,121,104,.48); }
+    .portrait-wrap { filter:drop-shadow(0 26px 52px rgba(106,77,105,.22)); }
+    .portrait-frame {
+      border-color:rgba(255,255,255,.86);
+      background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.015) 35%),#17131d;
+      box-shadow:0 30px 78px rgba(93,67,92,.24),0 0 0 7px rgba(239,121,104,.075),0 0 65px rgba(77,192,185,.13);
+    }
+    .portrait-frame:before {
+      background:linear-gradient(145deg,rgba(255,214,129,.95),transparent 27%,rgba(57,189,183,.58) 70%,rgba(239,121,104,.65));
+    }
+    .portrait-frame:after { background:linear-gradient(transparent 48%,rgba(22,16,27,.76)); }
+    #profilePhoto { filter:saturate(.98) contrast(1.02); }
+    .portrait-loading { color:#ffe7c2; }
+    .portrait-caption small { color:rgba(255,241,222,.78); }
+    .portrait-index {
+      background:linear-gradient(145deg,#ffdc83,#f28e75 58%,#65d0c4);
+      color:#49334f; border-color:rgba(255,255,255,.88);
+      box-shadow:0 12px 36px rgba(239,121,104,.22),inset 0 1px 0 white;
+    }
+    .portrait-side-note { color:#a59aa9; }
+    .hero-divider { background:linear-gradient(90deg,transparent,rgba(129,105,145,.2),transparent); }
+    .section-kicker { color:#2faeaa; }
+    .section-title { color:#302840; }
+    .section-subtitle { color:#81788d; }
+    .collection-meta { color:#8d8498; }
+    .meta-number { color:#e97968; text-shadow:0 0 22px rgba(239,121,104,.18); }
+    .search-input {
+      color:#3d334d; border-color:rgba(105,83,130,.16);
+      background:rgba(255,255,255,.72);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(105,83,130,.035);
+    }
+    .search-input::placeholder { color:#a49aaa; }
+    .search-input:focus { border-color:rgba(57,189,183,.7); box-shadow:0 0 0 3px rgba(57,189,183,.1),0 0 24px rgba(57,189,183,.08); }
+    .search-wrap svg { color:#8f849c; }
+    .filter-btn {
+      color:#786f86; border-color:rgba(105,83,130,.15);
+      background:rgba(255,255,255,.48); backdrop-filter:blur(12px);
+    }
+    .filter-btn:hover { color:#433650; border-color:rgba(239,121,104,.42); background:rgba(255,255,255,.86); }
+    .filter-btn.active {
+      color:#46334d; border-color:rgba(255,255,255,.8);
+      background:linear-gradient(110deg,#ffd16e,#f28c73 58%,#68d2c6);
+      box-shadow:0 6px 22px rgba(226,139,112,.17);
+    }
+    .word-card {
+      color:#3d334d; border-color:rgba(116,96,145,.14);
+      background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,249,242,.85) 58%,rgba(245,240,255,.85));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 16px 38px rgba(91,67,113,.08);
+    }
+    .word-card:before {
+      background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,179,128,.23),transparent 43%);
+    }
+    .word-card:after {
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+    }
+    .word-card:hover {
+      border-color:rgba(57,189,183,.42);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 25px 55px rgba(91,67,113,.13),0 0 28px rgba(57,189,183,.08);
+    }
+    .card-number { color:#b3a8b8; }
+    .card-category {
+      color:#78608d; background:rgba(179,157,240,.15);
+      border:1px solid rgba(162,138,223,.15);
+    }
+    .card-word { color:#332a43; text-shadow:0 4px 18px rgba(239,121,104,.08); }
+    .card-english { color:#94899d; }
+    .card-excerpt { color:#756d81; }
+    .card-bottom { border-top-color:rgba(116,96,145,.13); color:#968b9d; }
+    .card-arrow { color:#e97768; text-shadow:0 0 13px rgba(239,121,104,.22); }
+    .empty-state {
+      color:#847990; border-color:rgba(116,96,145,.2);
+      background:rgba(255,255,255,.58);
+    }
+    .about-strip {
+      border:1px solid rgba(255,255,255,.7);
+      background:
+        radial-gradient(ellipse at 88% 18%,rgba(255,206,113,.3),transparent 38%),
+        radial-gradient(ellipse at 12% 90%,rgba(67,205,192,.27),transparent 38%),
+        linear-gradient(125deg,#7966ae,#bd7b9c 55%,#e89078);
+      box-shadow:0 25px 75px rgba(133,90,134,.18),inset 0 1px 0 rgba(255,255,255,.27);
+    }
+    .about-strip:after { color:rgba(255,255,255,.12); }
+    .about-copy small { color:#fff0b9; }
+    .about-copy h2 { color:#fffdf9; }
+    .about-copy p { color:rgba(255,250,246,.84); }
+    .about-mark {
+      border-color:rgba(255,255,255,.65); color:#fff7d8;
+      box-shadow:0 0 34px rgba(255,255,255,.12),inset 0 0 25px rgba(255,255,255,.11);
+    }
+    footer { border-top-color:rgba(105,83,130,.14); color:#94899c; }
+    .footer-credit { color:#62546f; }
+    .modal-layer { background:rgba(66,48,75,.38); backdrop-filter:blur(13px); }
+    .modal-panel {
+      color:#3d334d; border:1px solid rgba(255,255,255,.9);
+      background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,248,241,.98));
+      box-shadow:0 35px 100px rgba(83,58,98,.24),inset 0 1px 0 white;
+    }
+    .modal-close,.small-action {
+      color:#796c88; border-color:rgba(105,83,130,.18); background:rgba(255,255,255,.72);
+    }
+    .modal-close:hover,.small-action:hover {
+      color:#44364f; background:#e8faf6; border-color:rgba(57,189,183,.38);
+    }
+    .modal-kicker { color:#36aaa6; }
+    .detail-word { color:#302840; }
+    .detail-english { color:#8f8499; }
+    .definition-block { border-top-color:rgba(105,83,130,.13); }
+    .definition-label { color:#35aaa5; }
+    .definition-text { color:#554a62; }
+    .definition-text.en { color:#6c6279; }
+    .form-title { color:#302840; }
+    .field label { color:#796f85; }
+    .field input,.field textarea,.field select {
+      color:#40364e; border-color:rgba(105,83,130,.17); background:rgba(255,255,255,.88);
+    }
+    .field input::placeholder,.field textarea::placeholder { color:#a59bad; }
+    .field select option { background:#fffaf5; color:#40364e; }
+    .field input:focus,.field textarea:focus,.field select:focus {
+      border-color:rgba(57,189,183,.62); box-shadow:0 0 0 3px rgba(57,189,183,.09);
+    }
+    .form-hint { color:#95899e; }
+    .toast { background:#453450; color:#fff8f1; box-shadow:0 12px 35px rgba(83,58,98,.2); }
+    .ambient-cursor {
+      background:radial-gradient(circle,#ffab75 0%,#ef8da6 34%,transparent 72%);
+      opacity:.18; filter:blur(78px);
+    }
+    @media (max-width:600px) {
+      .word-card {
+        background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,248,242,.94) 58%,rgba(246,240,255,.92));
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -964,34 +1190,34 @@
       const universe = new THREE.Group();
       universe.position.set(.35, -.05, 0);
       scene.add(universe);
-      scene.add(new THREE.AmbientLight(0x8f9bff, 1.05));
-      const keyLight = new THREE.PointLight(0x9b8cff, 3.4, 25);
+      scene.add(new THREE.AmbientLight(0xffe7c2, 1.05));
+      const keyLight = new THREE.PointLight(0xffa66f, 3.4, 25);
       keyLight.position.set(3.2, 3.3, 5); scene.add(keyLight);
-      const cyanLight = new THREE.PointLight(0x4fe5df, 2.3, 20);
+      const cyanLight = new THREE.PointLight(0x54d9c8, 2.3, 20);
       cyanLight.position.set(-4, -2, 3); scene.add(cyanLight);
-      const pinkLight = new THREE.PointLight(0xd98bca, 1.7, 18);
+      const pinkLight = new THREE.PointLight(0xff8eaa, 1.7, 18);
       pinkLight.position.set(1, -3, -2); scene.add(pinkLight);
 
       const core = new THREE.Group(); universe.add(core);
       const crystalGeo = new THREE.IcosahedronGeometry(1.26, 3);
       const crystalMat = new THREE.MeshPhysicalMaterial({
-        color:0x8b83f5, metalness:.32, roughness:.16, transmission:.54, thickness:1.8,
+        color:0xb6a3ff, metalness:.32, roughness:.16, transmission:.54, thickness:1.8,
         transparent:true, opacity:.58, clearcoat:1, clearcoatRoughness:.08,
-        emissive:0x29215f, emissiveIntensity:.42
+        emissive:0x65458f, emissiveIntensity:.42
       });
       const crystal = new THREE.Mesh(crystalGeo, crystalMat); core.add(crystal);
       const wire = new THREE.Mesh(
         new THREE.IcosahedronGeometry(1.34, 2),
-        new THREE.MeshBasicMaterial({color:0xb8b1ff,wireframe:true,transparent:true,opacity:.2})
+        new THREE.MeshBasicMaterial({color:0xffd88b,wireframe:true,transparent:true,opacity:.2})
       );
       core.add(wire);
       const inner = new THREE.Mesh(
         new THREE.OctahedronGeometry(.66, 1),
-        new THREE.MeshPhysicalMaterial({color:0x5fe3e0,metalness:.6,roughness:.18,transparent:true,opacity:.58,emissive:0x164c65,emissiveIntensity:.6,clearcoat:1})
+        new THREE.MeshPhysicalMaterial({color:0x54d8cb,metalness:.6,roughness:.18,transparent:true,opacity:.58,emissive:0x175e69,emissiveIntensity:.6,clearcoat:1})
       );
       core.add(inner);
 
-      const ringColors = [0x9a8cff,0x68e4e1,0xe29bcf,0xe7c28e];
+      const ringColors = [0xff9675,0x48c9c0,0xffcf67,0xb497ff];
       const rings = [];
       for (let i=0;i<4;i++) {
         const ring = new THREE.Mesh(
@@ -1005,7 +1231,7 @@
 
       const halo = new THREE.Mesh(
         new THREE.SphereGeometry(2.52,48,32),
-        new THREE.MeshBasicMaterial({color:0x7569ed,side:THREE.BackSide,transparent:true,opacity:.055})
+        new THREE.MeshBasicMaterial({color:0xffa6bd,side:THREE.BackSide,transparent:true,opacity:.055})
       );
       core.add(halo);
 
@@ -1021,9 +1247,9 @@
         particlePositions[i*3+1] = radius*Math.sin(phi)*Math.sin(theta);
         particlePositions[i*3+2] = radius*Math.cos(phi);
         const mix = Math.random();
-        particleColors[i*3] = .42 + mix*.38;
-        particleColors[i*3+1] = .52 + mix*.36;
-        particleColors[i*3+2] = .82 + mix*.16;
+        particleColors[i*3] = .68 + mix*.25;
+        particleColors[i*3+1] = .58 + (1-mix)*.25;
+        particleColors[i*3+2] = .72 + (1-mix)*.22;
       }
       const dustGeometry = new THREE.BufferGeometry();
       dustGeometry.setAttribute("position",new THREE.BufferAttribute(particlePositions,3));
@@ -1039,8 +1265,8 @@
         const ctx = face.getContext("2d");
         ctx.clearRect(0,0,128,128);
         ctx.font = "700 78px Vazirmatn, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-        ctx.shadowColor = index%2 ? "#63e4e6" : "#b2a1ff"; ctx.shadowBlur=22;
-        ctx.fillStyle = index%2 ? "rgba(132,244,238,.95)" : "rgba(202,190,255,.95)";
+        ctx.shadowColor = index%2 ? "#39bdb7" : "#ef7968"; ctx.shadowBlur=22;
+        ctx.fillStyle = index%2 ? "rgba(33,151,145,.96)" : "rgba(225,105,88,.96)";
         ctx.fillText(letter,64,68);
         const texture = new THREE.CanvasTexture(face);
         const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false,opacity:.88}));
@@ -1059,7 +1285,7 @@
         backPositions[i*3+2]=-3-Math.random()*7;
       }
       backPointsGeo.setAttribute("position",new THREE.BufferAttribute(backPositions,3));
-      scene.add(new THREE.Points(backPointsGeo,new THREE.PointsMaterial({color:0x9caaff,size:.035,transparent:true,opacity:.5})));
+      scene.add(new THREE.Points(backPointsGeo,new THREE.PointsMaterial({color:0xbba7ee,size:.035,transparent:true,opacity:.5})));
 
       let width=1,height=1;
       function resizeUniverse() {
