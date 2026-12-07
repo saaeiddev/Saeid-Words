@@ -26,7 +26,7 @@ Saeid-Words is a small bilingual space where familiar words get personal definit
 
 ## A note about edits
 
-The original 21 entries are part of the project. New entries and edits made from the website are saved in that browser using local storage; they do not automatically change the GitHub repository. Use **Export JSON** to keep a backup of your personal collection.
+The collection currently includes 30 original entries. New entries and edits made from the website are saved in that browser using local storage; they do not automatically change the GitHub repository. Use **Export JSON** to keep a backup of your personal collection.
 
 ---
 
