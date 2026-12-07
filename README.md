@@ -2,7 +2,7 @@
 
 **A personal dictionary of words, memories, interests, and meanings — by Amir Saeid Dehghan.**
 
-Saeid-Words is a small bilingual space where familiar words get personal definitions. The collection brings together cinema, art, technology, creativity, love, everyday moments, and the things that make life feel meaningful.
+Saeid-Words is a small bilingual space where familiar words get personal definitions. The collection brings together cinema, art, technology, creativity, love, everyday moments, and the things that make life feel meaningful. Its visual identity uses a bright, warm palette of ivory, coral, sunshine yellow, turquoise, and lilac.
 
 ## Features
 
