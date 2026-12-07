@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Saeid-Words — a personal, bilingual dictionary of words and the meanings I give them.">
+  <title>Saeid-Words — واژه‌ها، به روایت من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f3ee;
+      --surface: #fffefa;
+      --ink: #1d2020;
+      --muted: #777b77;
+      --line: #e5e2da;
+      --accent: #d96850;
+      --accent-soft: #f6e5df;
+      --dark: #171a1a;
+      --radius: 22px;
+      --shadow: 0 22px 65px rgba(34, 31, 25, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Vazirmatn", "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body, button, input, textarea, select { font-family: "Vazirmatn", "DM Sans", sans-serif; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #e9c2b6; color: #271d19; }
+    .shell { width: min(1180px, calc(100% - 56px)); margin: 0 auto; }
+    .topbar {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(29,32,32,.09); position: relative; z-index: 5;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; direction: ltr; }
+    .brand-mark {
+      display: grid; place-items: center; width: 35px; height: 35px; border-radius: 12px;
+      background: var(--ink); color: white; font: 700 15px "DM Sans", sans-serif; letter-spacing: -1px;
+    }
+    .brand-name { font: 700 15px "DM Sans", sans-serif; letter-spacing: -.5px; }
+    .brand-name span { color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: 34px; color: #626662; font-size: 13px; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: var(--accent); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn, .icon-btn {
+      height: 39px; min-width: 42px; border: 1px solid var(--line); background: transparent;
+      border-radius: 12px; cursor: pointer; font: 600 12px "DM Sans", sans-serif;
+      transition: .2s ease;
+    }
+    .lang-btn:hover, .icon-btn:hover { border-color: var(--ink); background: white; }
+    .hero {
+      min-height: 610px; padding: 66px 0 74px; display: grid;
+      grid-template-columns: 1.02fr .98fr; align-items: center; gap: 8%;
+    }
+    .hero-copy { grid-column: 1; grid-row: 1; padding: 16px 0 20px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--accent);
+      font: 700 10px "DM Sans", sans-serif; letter-spacing: 2.2px; direction: ltr;
+      text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    .hero h1 {
+      font-size: clamp(42px, 5.3vw, 72px); line-height: 1.32; letter-spacing: -2.4px;
+      font-weight: 600; margin: 27px 0 22px; max-width: 620px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-lead { color: #666b67; font-size: 16px; line-height: 2.15; max-width: 510px; font-weight: 300; }
+    .hero-en {
+      display: block; direction: ltr; text-align: left; font: 400 14px/1.9 "DM Sans", sans-serif;
+      color: #8a8b86; max-width: 450px; margin-top: 12px;
+    }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .primary-btn, .quiet-btn {
+      border: 0; border-radius: 13px; padding: 13px 20px; cursor: pointer; font-size: 13px;
+      font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .primary-btn { background: var(--ink); color: white; box-shadow: 0 8px 18px rgba(29,32,32,.12); }
+    .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(29,32,32,.17); }
+    .quiet-btn { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+    .quiet-btn:hover { background: white; color: var(--ink); }
+    .hero-footnote { margin-top: 38px; display: flex; align-items: center; gap: 13px; color: #8b8d88; font-size: 11px; }
+    .footnote-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .portrait-wrap { grid-column: 2; grid-row: 1; justify-self: center; position: relative; width: min(100%, 430px); }
+    .portrait-frame {
+      height: 505px; overflow: hidden; border-radius: 28px; background: #101010;
+      position: relative; box-shadow: var(--shadow);
+    }
+    .portrait-frame:after {
+      content: ""; position: absolute; inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none;
+    }
+    #profilePhoto { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; display: block; opacity: 0; transition: opacity .55s ease; }
+    #profilePhoto.loaded { opacity: 1; }
+    .portrait-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #777; font: 11px "DM Sans"; letter-spacing: 2px; }
+    .portrait-caption { position: absolute; z-index: 1; bottom: 25px; right: 27px; left: 27px; color: white; }
+    .portrait-caption small { display: block; color: rgba(255,255,255,.62); font: 600 9px "DM Sans"; letter-spacing: 2px; direction: ltr; text-align: left; }
+    .portrait-caption strong { display: block; direction: ltr; text-align: left; margin-top: 7px; font: 600 13px "DM Sans"; letter-spacing: .7px; }
+    .portrait-index {
+      position: absolute; z-index: 2; top: 24px; left: -23px; width: 72px; height: 72px;
+      border-radius: 50%; background: var(--accent); color: white; display: grid; place-content: center;
+      text-align: center; transform: rotate(-9deg); box-shadow: 0 10px 24px rgba(217,104,80,.22);
+    }
+    .portrait-index b { font: 700 19px "DM Sans"; line-height: 1.05; }
+    .portrait-index span { font-size: 9px; margin-top: 3px; }
+    .portrait-side-note {
+      position: absolute; bottom: 82px; right: -54px; writing-mode: vertical-rl;
+      color: #9c9b95; font: 600 9px "DM Sans"; letter-spacing: 2px; direction: ltr;
+    }
+    .hero-divider { height: 1px; background: var(--line); }
+    .collection { padding: 86px 0 100px; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 34px; }
+    .section-kicker { color: var(--accent); font: 700 10px "DM Sans"; letter-spacing: 2px; direction: ltr; text-transform: uppercase; }
+    .section-title { font-size: clamp(28px, 3vw, 39px); font-weight: 600; margin: 11px 0 0; letter-spacing: -.8px; }
+    .section-subtitle { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .collection-meta { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; white-space: nowrap; padding-bottom: 5px; }
+    .meta-number { font: 600 24px "DM Sans"; color: var(--ink); }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; margin-bottom: 23px; }
+    .search-wrap { position: relative; flex: 1 1 250px; max-width: 390px; }
+    .search-wrap svg { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #969892; pointer-events: none; }
+    .search-input {
+      width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(255,254,250,.8); padding: 0 43px 0 15px; outline: none; font-size: 12px;
+      color: var(--ink); transition: border .2s ease, box-shadow .2s ease;
+    }
+    .search-input:focus { border-color: #c58a79; box-shadow: 0 0 0 3px rgba(217,104,80,.09); }
+    .filters { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1px solid var(--line); padding: 9px 14px; border-radius: 11px; background: transparent;
+      font-size: 11px; color: #777b77; cursor: pointer; transition: .18s ease;
+    }
+    .filter-btn:hover { border-color: #c9c4b9; color: var(--ink); }
+    .filter-btn.active { color: white; background: var(--ink); border-color: var(--ink); }
+    .word-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .word-card {
+      min-height: 220px; text-align: right; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--surface); padding: 21px 22px 19px; cursor: pointer; display: flex;
+      flex-direction: column; align-items: stretch; position: relative; overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .word-card:hover { transform: translateY(-4px); border-color: #d4b8ad; box-shadow: 0 15px 32px rgba(38,34,28,.055); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .card-number { color: #a7a69f; font: 600 10px "DM Sans"; letter-spacing: 1px; direction: ltr; }
+    .card-category { font-size: 9px; padding: 5px 9px; border-radius: 20px; background: #f2f0e9; color: #777b75; }
+    .card-word { font-size: 26px; font-weight: 600; margin-top: 24px; line-height: 1.3; }
+    .card-english { text-align: right; direction: ltr; font: 500 11px "DM Sans"; color: #999b95; margin-top: 5px; }
+    .card-excerpt { font-size: 11px; color: #727670; line-height: 2; margin: 15px 0 17px; font-weight: 300; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid #efede7; color: #93958f; font-size: 10px; }
+    .card-arrow { font: 18px "DM Sans"; color: var(--accent); transition: transform .2s ease; }
+    .word-card:hover .card-arrow { transform: translateX(-4px); }
+    .empty-state { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 65px 20px; border: 1px dashed #d7d2c8; border-radius: 18px; font-size: 13px; }
+    .about-strip {
+      margin: 0 0 95px; background: var(--dark); border-radius: 24px; color: white; padding: 44px 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 30px; overflow: hidden; position: relative;
+    }
+    .about-strip:after { content: "“"; position: absolute; left: 32%; top: -90px; color: rgba(255,255,255,.045); font: 300 330px Georgia, serif; }
+    .about-copy { position: relative; z-index: 1; max-width: 620px; }
+    .about-copy small { color: #d98774; font: 700 10px "DM Sans"; letter-spacing: 2px; direction: ltr; display: block; }
+    .about-copy h2 { font-size: 25px; font-weight: 500; line-height: 1.7; margin: 14px 0 9px; }
+    .about-copy p { margin: 0; font-size: 12px; color: #b6bbb7; line-height: 2.1; max-width: 550px; }
+    .about-mark { width: 88px; height: 88px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; color: #e28a76; font: 700 24px "DM Sans"; direction: ltr; transform: rotate(-8deg); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 32px; display: flex; justify-content: space-between; align-items: center; color: #92948e; font-size: 10px; gap: 15px; }
+    .footer-credit { direction: ltr; font: 600 10px "DM Sans"; letter-spacing: 1px; color: #5f625e; }
+    .footer-note { direction: ltr; font: 10px "DM Sans"; }
+    .modal-layer {
+      position: fixed; inset: 0; z-index: 20; background: rgba(22,25,24,.55); backdrop-filter: blur(7px);
+      display: grid; place-items: center; padding: 18px; opacity: 0; visibility: hidden; transition: .2s ease;
+    }
+    .modal-layer.open { opacity: 1; visibility: visible; }
+    .modal-panel {
+      width: min(640px, 100%); max-height: min(88vh, 780px); overflow: auto; background: var(--surface);
+      border-radius: 23px; padding: 32px; position: relative; transform: translateY(14px); transition: transform .25s ease;
+      box-shadow: 0 28px 80px rgba(0,0,0,.2);
+    }
+    .modal-layer.open .modal-panel { transform: translateY(0); }
+    .modal-close {
+      position: absolute; top: 19px; left: 19px; width: 36px; height: 36px; border: 1px solid var(--line);
+      border-radius: 11px; background: transparent; cursor: pointer; font-size: 19px; color: #737770;
+    }
+    .modal-kicker { color: var(--accent); font: 700 10px "DM Sans"; letter-spacing: 2px; direction: ltr; text-transform: uppercase; }
+    .detail-word { font-size: 42px; line-height: 1.3; margin: 14px 0 3px; font-weight: 600; }
+    .detail-english { font: 500 14px "DM Sans"; direction: ltr; text-align: left; color: #92948e; margin-bottom: 28px; }
+    .definition-block { border-top: 1px solid var(--line); padding: 21px 0; }
+    .definition-label { display: block; color: #92948e; font: 700 9px "DM Sans"; letter-spacing: 1.7px; margin-bottom: 11px; direction: ltr; }
+    .definition-text { font-size: 16px; font-weight: 400; line-height: 2.15; margin: 0; }
+    .definition-text.en { direction: ltr; text-align: left; font: 400 15px/1.9 "DM Sans"; color: #505550; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 9px; padding-top: 13px; }
+    .small-action { border: 1px solid var(--line); background: transparent; border-radius: 11px; padding: 10px 14px; font-size: 11px; cursor: pointer; }
+    .small-action:hover { background: #f5f2eb; }
+    .form-title { font-size: 25px; margin: 12px 0 24px; font-weight: 600; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: #747873; font-size: 11px; }
+    .field input, .field textarea, .field select {
+      width: 100%; border: 1px solid var(--line); background: #fff; padding: 12px 13px; border-radius: 11px;
+      outline: none; font-size: 12px; color: var(--ink);
+    }
+    .field textarea { min-height: 92px; resize: vertical; line-height: 1.9; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: #c58a79; box-shadow: 0 0 0 3px rgba(217,104,80,.08); }
+    .form-actions { display: flex; gap: 9px; margin-top: 21px; }
+    .form-hint { color: #999b95; font-size: 10px; line-height: 1.8; margin-top: 15px; }
+    .toast {
+      position: fixed; z-index: 40; bottom: 25px; left: 50%; transform: translate(-50%, 15px);
+      background: var(--ink); color: white; padding: 11px 17px; border-radius: 12px; font-size: 11px;
+      opacity: 0; pointer-events: none; transition: .25s ease; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .en-mode { font-family: "DM Sans", "Vazirmatn", sans-serif; }
+    .en-mode .hero h1, .en-mode .section-title, .en-mode .about-copy h2 { letter-spacing: -1px; }
+    .en-mode .hero-lead, .en-mode .section-subtitle, .en-mode .about-copy p { direction: ltr; text-align: left; }
+    .en-mode .hero-en { display: none; }
+    .en-mode .word-card { text-align: left; }
+    .en-mode .card-english { text-align: left; order: -1; }
+    .en-mode .card-excerpt { direction: ltr; text-align: left; }
+    .en-mode .card-category { font-family: "DM Sans"; }
+    .en-mode .search-input { direction: ltr; text-align: left; padding: 0 15px 0 43px; }
+    .en-mode .search-wrap svg { right: auto; left: 15px; }
+    .en-mode .nav, .en-mode .section-top, .en-mode .controls, .en-mode footer { direction: ltr; }
+    .en-mode .portrait-side-note { right: auto; left: -54px; }
+    .en-mode .portrait-index { left: auto; right: -23px; }
+    .en-mode .modal-close { left: auto; right: 19px; }
+    .en-mode .definition-text { direction: ltr; text-align: left; }
+    .en-mode .field label { text-align: left; }
+    @media (max-width: 850px) {
+      .shell { width: min(100% - 38px, 680px); }
+      .hero { min-height: auto; padding: 50px 0 58px; grid-template-columns: 1fr 1fr; gap: 6%; }
+      .portrait-frame { height: 420px; }
+      .hero h1 { font-size: clamp(38px, 6vw, 55px); }
+      .nav { gap: 18px; }
+      .word-grid { grid-template-columns: repeat(2, 1fr); }
+      .portrait-side-note { right: -31px; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 34px); }
+      .topbar { height: 68px; }
+      .nav { display: none; }
+      .hero { display: flex; flex-direction: column-reverse; align-items: stretch; padding: 30px 0 44px; gap: 34px; }
+      .portrait-wrap { width: min(83%, 330px); }
+      .portrait-frame { height: 390px; border-radius: 22px; }
+      .portrait-index { width: 62px; height: 62px; left: -16px; top: 18px; }
+      .portrait-side-note { display: none; }
+      .hero-copy { padding: 0 3px; }
+      .hero h1 { font-size: 43px; line-height: 1.35; margin: 18px 0 14px; letter-spacing: -1.6px; }
+      .hero-lead { font-size: 14px; line-height: 2; }
+      .hero-en { font-size: 12px; }
+      .hero-footnote { margin-top: 25px; }
+      .collection { padding: 58px 0 68px; }
+      .section-top { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 24px; }
+      .collection-meta { padding: 0; }
+      .controls { align-items: stretch; }
+      .search-wrap { max-width: none; flex-basis: 100%; }
+      .filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .filter-btn { white-space: nowrap; }
+      .word-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .word-card { min-height: 205px; padding: 15px 14px 14px; border-radius: 15px; }
+      .card-word { font-size: 22px; margin-top: 20px; }
+      .card-excerpt { font-size: 10px; line-height: 1.9; margin: 12px 0 13px; }
+      .about-strip { padding: 29px 24px; margin-bottom: 65px; border-radius: 19px; }
+      .about-mark { width: 58px; height: 58px; font-size: 17px; }
+      .about-copy h2 { font-size: 20px; }
+      footer { align-items: flex-start; flex-direction: column; }
+      .modal-panel { padding: 27px 21px 23px; border-radius: 19px; }
+      .detail-word { font-size: 34px; }
+      .definition-text { font-size: 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .en-mode .hero { flex-direction: column-reverse; }
+    }
+    @media (max-width: 360px) {
+      .word-grid { grid-template-columns: 1fr; }
+      .word-card { min-height: 190px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Saeid Words home">
+        <span class="brand-mark">SW</span>
+        <span class="brand-name">SAEID<span>—</span>WORDS</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#collection" data-i18n="navWords">واژه‌ها</a>
+        <a href="#about" data-i18n="navAbout">درباره این فرهنگ</a>
+      </nav>
+      <div class="top-actions">
+        <button class="lang-btn" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow" data-i18n="eyebrow">A PERSONAL DICTIONARY</div>
+          <h1 id="heroTitle" data-i18n="heroTitle">واژه‌ها،<br>به <em>روایت من</em></h1>
+          <p class="hero-lead" data-i18n="heroLead">هر کلمه برای من فقط چند حرف کنار هم نیست؛ پنجره‌ای‌ست به یک خاطره، یک علاقه، یک تجربه یا بخشی از چیزی که هستم.</p>
+          <span class="hero-en">Not just words. Small worlds, personal meanings, and pieces of the way I see life.</span>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#collection" data-i18n="explore">گشت‌وگذار در واژه‌ها <span aria-hidden="true">↙</span></a>
+            <button class="quiet-btn" id="surpriseBtn" type="button" data-i18n="surprise">یک واژه غافلگیرم کن</button>
+          </div>
+          <div class="hero-footnote"><span class="footnote-dot"></span><span data-i18n="heroNote">تعریف‌هایی از نگاه من؛ همیشه در حال کامل شدن</span></div>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="portrait-index"><b>01</b><span>THE AUTHOR</span></div>
+          <div class="portrait-frame">
+            <div class="portrait-loading" id="portraitLoading">SAEID / WORDS</div>
+            <img id="profilePhoto" alt="Portrait of Amir Saeid Dehghan">
+            <div class="portrait-caption">
+              <small>THE PERSON BEHIND THE WORDS</small>
+              <strong>AMIR SAEID DEHGHAN</strong>
+            </div>
+          </div>
+          <span class="portrait-side-note">A LITTLE PIECE OF MY WORLD</span>
+        </div>
+      </section>
+
+      <div class="hero-divider"></div>
+
+      <section class="collection" id="collection" aria-labelledby="collectionTitle">
+        <div class="section-top">
+          <div>
+            <div class="section-kicker" data-i18n="collectionKicker">THE COLLECTION</div>
+            <h2 class="section-title" id="collectionTitle" data-i18n="collectionTitle">کلماتی که برایم معنا دارند</h2>
+            <p class="section-subtitle" data-i18n="collectionSubtitle">یک واژه‌نامه شخصی؛ از سینما و تکنولوژی تا عشق، زندگی و چیزهای کوچک دوست‌داشتنی.</p>
+          </div>
+          <div class="collection-meta"><span class="meta-number" id="wordCount">۲۱</span><span data-i18n="wordLabel">واژه و تعریف شخصی</span></div>
+        </div>
+
+        <div class="controls">
+          <label class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="searchInput" class="search-input" type="search" placeholder="یک واژه یا بخشی از تعریفش را جست‌وجو کن..." autocomplete="off">
+          </label>
+          <div class="filters" id="filters" aria-label="Filter words"></div>
+        </div>
+
+        <div class="word-grid" id="wordGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="about-strip" id="about">
+        <div class="about-copy">
+          <small>WHY SAEID-WORDS?</small>
+          <h2 data-i18n="aboutTitle">گاهی یک واژه، بیشتر از هزار جمله درباره ما حرف می‌زند.</h2>
+          <p data-i18n="aboutText">این فرهنگ لغت قرار نیست معنی رسمی کلمه‌ها را تکرار کند. این‌جا هر واژه از فیلتر تجربه‌ها، علاقه‌ها، خیال‌ها و نگاه شخصی من عبور می‌کند؛ و هر بار می‌تواند معنای تازه‌ای پیدا کند.</p>
+        </div>
+        <div class="about-mark">SW.</div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-credit">AMIR SAEID DEHGHAN</span>
+      <span data-i18n="footerMade">ساخته‌شده از علاقه به کلمه‌ها، تصویرها و زندگی.</span>
+      <span class="footer-note">© <span id="year"></span> SAEID-WORDS</span>
+    </footer>
+  </div>
+
+  <div class="modal-layer" id="detailModal" aria-hidden="true">
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detailWord">
+      <button class="modal-close" type="button" data-close="detailModal" aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="editorModal" aria-hidden="true">
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <button class="modal-close" type="button" data-close="editorModal" aria-label="Close">×</button>
+      <div class="modal-kicker">MAKE IT YOURS</div>
+      <h2 class="form-title" id="editorTitle">یک واژه تازه به جهانم اضافه کن</h2>
+      <form id="wordForm">
+        <div class="form-grid">
+          <div class="field"><label for="wordFa">واژه فارسی</label><input id="wordFa" name="fa" required maxlength="45" placeholder="مثلاً: خیال"></div>
+          <div class="field"><label for="wordEn">English word</label><input id="wordEn" name="en" required maxlength="55" dir="ltr" placeholder="Imagination"></div>
+          <div class="field full"><label for="wordCategory">دسته‌بندی</label>
+            <select id="wordCategory" name="category">
+              <option value="art">هنر و روایت</option><option value="tech">تکنولوژی و خلاقیت</option>
+              <option value="life">احساس و زندگی</option><option value="everyday">جهان روزمره</option>
+            </select>
+          </div>
+          <div class="field full"><label for="wordDefFa">تعریف من — فارسی</label><textarea id="wordDefFa" name="defFa" required maxlength="600" placeholder="این کلمه برای من یعنی..."></textarea></div>
+          <div class="field full"><label for="wordDefEn">My definition — English</label><textarea id="wordDefEn" name="defEn" required maxlength="600" dir="ltr" placeholder="To me, this word means..."></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" type="submit" data-i18n="saveWord">ذخیره واژه</button>
+          <button class="quiet-btn" type="button" data-close="editorModal" data-i18n="cancel">انصراف</button>
+        </div>
+        <p class="form-hint" data-i18n="storageHint">واژه‌های تازه و ویرایش‌ها در همین مرورگر ذخیره می‌شوند. برای نگه‌داری نسخه پشتیبان، از خروجی JSON استفاده کن.</p>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const starterWords = [
+      {id:"01",fa:"نمایش",en:"Performance",category:"art",defFa:"صحنه‌ای که انعکاسی از تو و ذهنته؛ جایی که می‌تونی هر چیزی رو باهاش به تصویر بکشی.",defEn:"A stage that reflects you and your mind — a space where almost anything can take shape."},
+      {id:"02",fa:"سینما",en:"Cinema",category:"art",defFa:"هنرِ به تصویر کشیدن روایت‌ها، هدف‌ها، آرزوها، ایده‌ها و انسان‌ها؛ جادوی جان دادن به فکرها روی پرده.",defEn:"The art of bringing stories, ambitions, dreams, ideas, and people to the screen — giving life to thoughts through images."},
+      {id:"03",fa:"هنر",en:"Art",category:"art",defFa:"ابزار بیان اعتراض، زیبایی، عشق یا خشم؛ زبانی برای گفتن آن‌چه گاهی کلمه‌ها از گفتنش ناتوان‌اند.",defEn:"A way to express protest, beauty, love, or anger — a language for things words sometimes cannot say."},
+      {id:"04",fa:"کامپیوتر",en:"Computer",category:"tech",defFa:"برای من رفیق و همراهیه که می‌تونم باهاش هر چیزی رو خلق کنم؛ از یک تصویر و فیلم تا یک جهان تازه.",defEn:"A friend and companion I can create almost anything with — from an image or a film to an entirely new world."},
+      {id:"05",fa:"گربه",en:"Cat",category:"life",defFa:"محبت، دوستی، عشق و یار وفادار؛ موجودی که با سکوت، نگاه و شیطنتش خونه رو زنده‌تر می‌کنه.",defEn:"Affection, friendship, love, and a loyal companion — a little soul that makes a home feel more alive."},
+      {id:"06",fa:"هوش مصنوعی",en:"Artificial Intelligence",category:"tech",defFa:"برای من مثل یه رفیق ۲۴ ساعته‌ست که بیدار می‌مونه تا بتونم هر چیزی رو که دوست دارم به تصویر بکشم و بسازم.",defEn:"Like a friend who stays awake around the clock, ready to help me imagine, visualize, and create whatever I dream up."},
+      {id:"07",fa:"جهان",en:"The World",category:"life",defFa:"مادر دوم من؛ خانه‌ای بزرگ و بی‌انتها که هر گوشه‌اش چیزی برای کشف کردن، یاد گرفتن و دوست داشتن داره.",defEn:"My second mother — a vast, endless home with something new to discover, learn, and love in every corner."},
+      {id:"08",fa:"قهوه",en:"Coffee",category:"everyday",defFa:"سوخت موتور ذهنم و جرقه‌ای برای ایده‌های تازه؛ شروع کوچک خیلی از روزها و خیال‌ها.",defEn:"The fuel for my mind and a spark for fresh ideas — the small beginning of many days and daydreams."},
+      {id:"09",fa:"ماشین",en:"Car",category:"everyday",defFa:"ترکیبی از مهندسی، حرکت و شخصیت؛ جایی که فلز، صدا و قدرت کنار هم قرار می‌گیرن و به چیزی فراتر از وسیله تبدیل می‌شن.",defEn:"A blend of engineering, motion, and personality — where metal, sound, and power become something more than a machine."},
+      {id:"10",fa:"عکس",en:"Photograph",category:"art",defFa:"لحظه‌ای که از عبور زمان نجات پیدا می‌کنه؛ تکه‌ای از جهان که می‌تونم بارها بهش برگردم و دوباره تجربه‌اش کنم.",defEn:"A moment rescued from the passage of time — a fragment of the world I can return to and experience all over again."},
+      {id:"11",fa:"دوربین",en:"Camera",category:"art",defFa:"چشم دوم من؛ ابزاری برای شکار نور، روایت لحظه‌ها و نگه داشتن چیزهایی که نباید فراموش بشن.",defEn:"My second eye — a tool for capturing light, telling the story of moments, and keeping what should not be forgotten."},
+      {id:"12",fa:"عشق",en:"Love",category:"life",defFa:"نیرویی که به آدم‌ها، لحظه‌ها و حتی ساده‌ترین اتفاق‌ها معنا می‌ده؛ چیزی فراتر از دوست داشتن و گاهی فراتر از توضیح دادن.",defEn:"The force that gives meaning to people, moments, and even the simplest things — something beyond liking, and sometimes beyond explanation."},
+      {id:"13",fa:"محبت",en:"Affection",category:"life",defFa:"شکل آرام و بی‌ادعای عشق؛ توجهی که بیشتر از حرف، در رفتارهای کوچک و حضور صادقانه خودش رو نشون می‌ده.",defEn:"The quiet, unassuming form of love — care revealed less through words than through small gestures and sincere presence."},
+      {id:"14",fa:"چشم",en:"The Eye",category:"life",defFa:"بخشی از وجودم که هر چیز دیدنی‌ای رو که در جهان تجربه کردم، مدیون اون هستم.",defEn:"A part of who I am to which I owe every beautiful thing I have ever seen and experienced in this world."},
+      {id:"15",fa:"تماشا",en:"Observation",category:"art",defFa:"مکث کردن برای دیدنِ عمیق‌تر؛ فرصتی برای کشف داستان‌هایی که پشت ظاهر چیزها پنهان شدن.",defEn:"Pausing to see more deeply — a chance to discover the stories hidden beneath the surface of things."},
+      {id:"16",fa:"لپ‌تاپ",en:"Laptop",category:"tech",defFa:"استودیوی شخصی و همیشه‌همراهم؛ جایی که فکرها به تصویر، صدا، کد و تجربه تبدیل می‌شن.",defEn:"My personal studio that travels with me — where thoughts turn into images, sound, code, and experiences."},
+      {id:"17",fa:"سعید",en:"Saeid",category:"life",defFa:"ترکیبی از کنجکاوی، خیال و میلِ تمام‌نشدنی به ساختن؛ کسی که دوست داره جهان رو فقط تماشا نکنه، بلکه روایت تازه‌ای ازش بسازه.",defEn:"A mix of curiosity, imagination, and an endless urge to create — someone who doesn't just want to watch the world, but to tell a new story about it."},
+      {id:"18",fa:"مادر",en:"Mother",category:"life",defFa:"اولین خانه، امن‌ترین صدا و عشقی که حتی وقتی کلمات کم می‌آرن، حضورش همه‌چیز رو توضیح می‌ده.",defEn:"The first home, the safest voice, and a love whose presence says everything when words fall short."},
+      {id:"19",fa:"زندگی",en:"Life",category:"life",defFa:"فرصتی برای تجربه کردن، ساختن، اشتباه کردن، دوست داشتن و هر بار با نگاهی تازه شروع کردن.",defEn:"A chance to experience, create, make mistakes, love, and begin again each time with a different way of seeing."},
+      {id:"20",fa:"پیتزا",en:"Pizza",category:"everyday",defFa:"یک اختراع خوشمزه که ثابت می‌کنه شادی گاهی می‌تونه گرد، گرم و پر از پنیر باشه.",defEn:"A delicious invention proving that happiness can sometimes be round, warm, and covered in cheese."},
+      {id:"21",fa:"اینترنت",en:"Internet",category:"tech",defFa:"پنجره‌ای بی‌انتها به دانستن، ارتباط و کشف؛ جایی که فاصله‌ها کوتاه و ایده‌ها جهانی می‌شن.",defEn:"An endless window to knowledge, connection, and discovery — where distances shrink and ideas become global."}
+    ];
+
+    const ui = {
+      fa: {
+        navWords:"واژه‌ها", navAbout:"درباره این فرهنگ", eyebrow:"A PERSONAL DICTIONARY",
+        heroTitle:'واژه‌ها،<br>به <em>روایت من</em>', heroLead:"هر کلمه برای من فقط چند حرف کنار هم نیست؛ پنجره‌ای‌ست به یک خاطره، یک علاقه، یک تجربه یا بخشی از چیزی که هستم.",
+        explore:"گشت‌وگذار در واژه‌ها ↙", surprise:"یک واژه غافلگیرم کن", heroNote:"تعریف‌هایی از نگاه من؛ همیشه در حال کامل شدن",
+        collectionKicker:"THE COLLECTION", collectionTitle:"کلماتی که برایم معنا دارند",
+        collectionSubtitle:"یک واژه‌نامه شخصی؛ از سینما و تکنولوژی تا عشق، زندگی و چیزهای کوچک دوست‌داشتنی.",
+        wordLabel:"واژه و تعریف شخصی", searchPlaceholder:"یک واژه یا بخشی از تعریفش را جست‌وجو کن...",
+        all:"همه واژه‌ها", art:"هنر و روایت", tech:"تکنولوژی و خلاقیت", life:"احساس و زندگی", everyday:"جهان روزمره",
+        openDefinition:"خواندن تعریف", noResults:"واژه‌ای با این مشخصات پیدا نشد. شاید وقت اضافه کردن یک واژه تازه است!",
+        aboutTitle:"گاهی یک واژه، بیشتر از هزار جمله درباره ما حرف می‌زند.",
+        aboutText:"این فرهنگ لغت قرار نیست معنی رسمی کلمه‌ها را تکرار کند. این‌جا هر واژه از فیلتر تجربه‌ها، علاقه‌ها، خیال‌ها و نگاه شخصی من عبور می‌کند؛ و هر بار می‌تواند معنای تازه‌ای پیدا کند.",
+        footerMade:"ساخته‌شده از علاقه به کلمه‌ها، تصویرها و زندگی.", persianDefinition:"تعریف من — فارسی",
+        englishDefinition:"MY DEFINITION — ENGLISH", edit:"ویرایش این واژه", addNew:"افزودن واژه تازه",
+        saveWord:"ذخیره واژه", cancel:"انصراف", storageHint:"واژه‌های تازه و ویرایش‌ها در همین مرورگر ذخیره می‌شوند. برای نگه‌داری نسخه پشتیبان، از خروجی JSON استفاده کن.",
+        addTitle:"یک واژه تازه به جهانم اضافه کن", editTitle:"تعریف این واژه را ویرایش کن",
+        saved:"واژه ذخیره شد.", updated:"تغییرات ذخیره شد.", copied:"تعریف کپی شد.", exported:"نسخه پشتیبان آماده شد.",
+        surpriseEmpty:"اول یک واژه به فهرست اضافه کن.", delete:"حذف واژه", confirmDelete:"این واژه از فهرست شخصی حذف شود؟",
+        newLabel:"واژه شخصی", allCount:"واژه"
+      },
+      en: {
+        navWords:"The words", navAbout:"About this dictionary", eyebrow:"A PERSONAL DICTIONARY",
+        heroTitle:'Words,<br>through <em>my lens</em>', heroLead:"To me, a word is never just a handful of letters. It can be a memory, an interest, an experience, or a small piece of who I am.",
+        explore:"Explore the words ↙", surprise:"Surprise me with a word", heroNote:"Personal meanings, always growing",
+        collectionKicker:"THE COLLECTION", collectionTitle:"Words that mean something to me",
+        collectionSubtitle:"A personal dictionary — from cinema and technology to love, life, and the little things worth loving.",
+        wordLabel:"words with personal meanings", searchPlaceholder:"Search a word or part of its meaning...",
+        all:"All words", art:"Art & storytelling", tech:"Technology & making", life:"Feelings & life", everyday:"Everyday world",
+        openDefinition:"Read definition", noResults:"No words found. Maybe it's time to add a new one!",
+        aboutTitle:"Sometimes one word says more about us than a thousand sentences.",
+        aboutText:"This dictionary isn't here to repeat official definitions. Every word passes through my experiences, interests, imagination, and personal point of view — and can find a new meaning every time.",
+        footerMade:"Made from a love of words, images, and life.", persianDefinition:"MY DEFINITION — FARSI",
+        englishDefinition:"MY DEFINITION — ENGLISH", edit:"Edit this word", addNew:"Add a new word",
+        saveWord:"Save word", cancel:"Cancel", storageHint:"New words and edits are saved in this browser. Export a JSON backup to keep a copy.",
+        addTitle:"Add a new word to my world", editTitle:"Edit this word",
+        saved:"Word saved.", updated:"Your changes are saved.", copied:"Definition copied.", exported:"Your backup is ready.",
+        surpriseEmpty:"Add a word to your collection first.", delete:"Delete word", confirmDelete:"Remove this personal word from the collection?",
+        newLabel:"PERSONAL WORD", allCount:"words"
+      }
+    };
+
+    let language = "fa";
+    let activeCategory = "all";
+    let editingId = null;
+    let words = loadWords();
+
+    function loadWords() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("saeidWordsCollection") || "null");
+        return Array.isArray(saved) && saved.length ? saved : starterWords.slice();
+      } catch (_) { return starterWords.slice(); }
+    }
+    function persistWords() {
+      try { localStorage.setItem("saeidWordsCollection", JSON.stringify(words)); }
+      catch (_) { showToast("Storage is unavailable in this browser."); }
+    }
+    function escapeHTML(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, function(ch) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+      });
+    }
+    function categoryName(key) { return ui[language][key] || key; }
+    function applyLanguage() {
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+      document.body.classList.toggle("en-mode", language === "en");
+      document.getElementById("languageToggle").textContent = language === "fa" ? "EN" : "فا";
+      document.querySelectorAll("[data-i18n]").forEach(function(el) {
+        const key = el.getAttribute("data-i18n");
+        if (ui[language][key]) el.innerHTML = ui[language][key];
+      });
+      document.getElementById("searchInput").placeholder = ui[language].searchPlaceholder;
+      renderFilters();
+      renderWords();
+    }
+    function renderFilters() {
+      const categories = ["all","art","tech","life","everyday"];
+      document.getElementById("filters").innerHTML = categories.map(function(key) {
+        return '<button class="filter-btn' + (activeCategory === key ? ' active' : '') + '" data-category="' + key + '" type="button">' + escapeHTML(categoryName(key)) + '</button>';
+      }).join("");
+    }
+    function renderWords() {
+      const query = document.getElementById("searchInput").value.trim().toLocaleLowerCase();
+      const filtered = words.filter(function(word) {
+        const categoryMatch = activeCategory === "all" || word.category === activeCategory;
+        const searchable = [word.fa,word.en,word.defFa,word.defEn].join(" ").toLocaleLowerCase();
+        return categoryMatch && searchable.includes(query);
+      });
+      document.getElementById("wordCount").textContent = new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US").format(words.length);
+      const grid = document.getElementById("wordGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">' + escapeHTML(ui[language].noResults) + '</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(function(word, index) {
+        const main = language === "fa" ? word.fa : word.en;
+        const secondary = language === "fa" ? word.en : word.fa;
+        const excerpt = language === "fa" ? word.defFa : word.defEn;
+        return '<button type="button" class="word-card" data-word-id="' + escapeHTML(word.id) + '" aria-label="' + escapeHTML(main) + '">' +
+          '<span class="card-top"><span class="card-number">' + String(index + 1).padStart(2,"0") + '</span><span class="card-category">' + escapeHTML(categoryName(word.category)) + '</span></span>' +
+          '<span class="card-word">' + escapeHTML(main) + '</span><span class="card-english">' + escapeHTML(secondary) + '</span>' +
+          '<span class="card-excerpt">' + escapeHTML(excerpt) + '</span>' +
+          '<span class="card-bottom"><span>' + escapeHTML(ui[language].openDefinition) + '</span><span class="card-arrow" aria-hidden="true">↙</span></span>' +
+          '</button>';
+      }).join("");
+    }
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove("open"); modal.setAttribute("aria-hidden","true");
+      if (!document.querySelector(".modal-layer.open")) document.body.style.overflow = "";
+    }
+    function showDetail(id) {
+      const word = words.find(function(item) { return item.id === id; });
+      if (!word) return;
+      const isPersonal = !starterWords.some(function(item) { return item.id === word.id; });
+      document.getElementById("detailContent").innerHTML =
+        '<div class="modal-kicker">' + (isPersonal ? ui[language].newLabel : 'SAEID-WORDS / ' + escapeHTML(word.id)) + '</div>' +
+        '<h2 class="detail-word" id="detailWord">' + escapeHTML(word.fa) + '</h2>' +
+        '<div class="detail-english">' + escapeHTML(word.en) + '</div>' +
+        '<div class="definition-block"><span class="definition-label">' + escapeHTML(ui[language].persianDefinition) + '</span><p class="definition-text">' + escapeHTML(word.defFa) + '</p></div>' +
+        '<div class="definition-block"><span class="definition-label">' + escapeHTML(ui[language].englishDefinition) + '</span><p class="definition-text en">' + escapeHTML(word.defEn) + '</p></div>' +
+        '<div class="detail-actions"><button class="small-action" type="button" data-edit-word="' + escapeHTML(word.id) + '">' + escapeHTML(ui[language].edit) + '</button>' +
+        '<button class="small-action" type="button" data-copy-word="' + escapeHTML(word.id) + '">' + (language === "fa" ? "کپی تعریف" : "Copy definition") + '</button>' +
+        (isPersonal ? '<button class="small-action" type="button" data-delete-word="' + escapeHTML(word.id) + '">' + escapeHTML(ui[language].delete) + '</button>' : '') +
+        '<button class="small-action" type="button" data-export="1">' + (language === "fa" ? "خروجی JSON" : "Export JSON") + '</button></div>';
+      openModal("detailModal");
+    }
+    function openEditor(id) {
+      editingId = id || null;
+      const word = id ? words.find(function(item) { return item.id === id; }) : null;
+      document.getElementById("editorTitle").textContent = word ? ui[language].editTitle : ui[language].addTitle;
+      document.getElementById("wordForm").reset();
+      if (word) {
+        document.getElementById("wordFa").value = word.fa;
+        document.getElementById("wordEn").value = word.en;
+        document.getElementById("wordCategory").value = word.category;
+        document.getElementById("wordDefFa").value = word.defFa;
+        document.getElementById("wordDefEn").value = word.defEn;
+      }
+      if (document.getElementById("detailModal").classList.contains("open")) closeModal("detailModal");
+      openModal("editorModal");
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message; toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(function() { toast.classList.remove("show"); }, 2400);
+    }
+    function exportWords() {
+      const blob = new Blob([JSON.stringify(words, null, 2)], {type:"application/json;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "saeid-words-backup.json";
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast(ui[language].exported);
+    }
+
+    document.getElementById("languageToggle").addEventListener("click", function() {
+      language = language === "fa" ? "en" : "fa"; applyLanguage();
+    });
+    document.getElementById("searchInput").addEventListener("input", renderWords);
+    document.getElementById("filters").addEventListener("click", function(event) {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.getAttribute("data-category"); renderFilters(); renderWords();
+    });
+    document.getElementById("wordGrid").addEventListener("click", function(event) {
+      const card = event.target.closest("[data-word-id]");
+      if (card) showDetail(card.getAttribute("data-word-id"));
+    });
+    document.getElementById("surpriseBtn").addEventListener("click", function() {
+      if (!words.length) { showToast(ui[language].surpriseEmpty); return; }
+      const word = words[Math.floor(Math.random() * words.length)];
+      showDetail(word.id);
+    });
+    document.getElementById("wordForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const record = {
+        id: editingId || ("custom-" + Date.now()),
+        fa: String(data.get("fa")).trim(), en: String(data.get("en")).trim(),
+        category: String(data.get("category")),
+        defFa: String(data.get("defFa")).trim(), defEn: String(data.get("defEn")).trim()
+      };
+      if (editingId) {
+        words = words.map(function(item) { return item.id === editingId ? record : item; });
+      } else { words.unshift(record); }
+      persistWords(); activeCategory = "all"; document.getElementById("searchInput").value = "";
+      closeModal("editorModal"); renderFilters(); renderWords(); showToast(editingId ? ui[language].updated : ui[language].saved);
+      editingId = null;
+    });
+    document.addEventListener("click", function(event) {
+      const close = event.target.closest("[data-close]");
+      if (close) closeModal(close.getAttribute("data-close"));
+      const edit = event.target.closest("[data-edit-word]");
+      if (edit) openEditor(edit.getAttribute("data-edit-word"));
+      const copy = event.target.closest("[data-copy-word]");
+      if (copy) {
+        const word = words.find(function(item) { return item.id === copy.getAttribute("data-copy-word"); });
+        if (word) {
+          const text = word.fa + " / " + word.en + "\n\n" + word.defFa + "\n\n" + word.defEn;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){showToast(ui[language].copied);}).catch(function(){showToast("Copy is not available here.");});
+          else showToast("Copy is not available here.");
+        }
+      }
+      const del = event.target.closest("[data-delete-word]");
+      if (del) {
+        const id = del.getAttribute("data-delete-word");
+        if (confirm(ui[language].confirmDelete)) {
+          words = words.filter(function(item) { return item.id !== id; });
+          persistWords(); closeModal("detailModal"); renderWords(); showToast(language === "fa" ? "واژه حذف شد." : "Word removed.");
+        }
+      }
+      if (event.target.closest("[data-export]")) exportWords();
+      if (event.target.classList && event.target.classList.contains("modal-layer")) closeModal(event.target.id);
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal-layer.open").forEach(function(modal) { closeModal(modal.id); });
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters(); renderWords();
+    Promise.all([1,2,3].map(function(part) {
+      return fetch("assets/profile-photo-" + part + ".txt").then(function(response) {
+        if (!response.ok) throw new Error("Photo part unavailable");
+        return response.text();
+      });
+    })).then(function(parts) {
+      document.getElementById("profilePhoto").src = "data:image/jpeg;base64," + parts.join("").replace(/\s/g,"");
+      document.getElementById("profilePhoto").addEventListener("load", function() {
+        this.classList.add("loaded"); document.getElementById("portraitLoading").style.display = "none";
+      });
+    }).catch(function() {
+      document.getElementById("portraitLoading").textContent = "AMIR SAEID DEHGHAN";
+    });
+  </script>
+</body>
+</html>
