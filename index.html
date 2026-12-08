@@ -1056,54 +1056,64 @@
     }
 
 
-    /* ── TRUE DEPTH COMPOSITION: REAR ORBITS + FOREGROUND STRANDS ── */
+    /* ── TRUE DEPTH COMPOSITION: BACK ORBITS + FRONT STRANDS AROUND THE WHOLE CARD ── */
     .three-stage { z-index: 1 !important; }
-    .portrait-wrap { z-index: 3 !important; }
+    .portrait-wrap {
+      position: relative;
+      z-index: 3 !important;
+      overflow: visible;
+    }
     .hero-copy { z-index: 6 !important; }
-    .portrait-frame { position: relative; isolation: isolate; }
+    .portrait-frame {
+      position: relative;
+      isolation: auto;
+      z-index: 2;
+    }
     .portrait-orbit-overlay {
       position: absolute;
-      inset: 0;
-      z-index: 4;
+      left: -56%;
+      top: -24%;
+      z-index: 5;
       display: block;
-      width: 100%;
-      height: 100%;
+      width: 212%;
+      height: 148%;
       pointer-events: none;
       overflow: visible;
-      opacity: .9;
-      mix-blend-mode: screen;
+      opacity: .94;
+      mix-blend-mode: multiply;
     }
     .portrait-orbit-line {
       fill: none;
       stroke: url(#portraitOrbitGradient);
-      stroke-width: 1.35;
+      stroke-width: 1.65;
       stroke-linecap: round;
       vector-effect: non-scaling-stroke;
-      opacity: .78;
+      opacity: .86;
     }
-    .portrait-orbit-line-tall { opacity: .58; stroke-width: 1.15; }
+    .portrait-orbit-line-tall { opacity: .66; stroke-width: 1.35; }
     .portrait-orbit-glints path {
       fill: none;
       stroke: rgba(255,255,255,.92);
-      stroke-width: 1.05;
+      stroke-width: 1.1;
       stroke-linecap: round;
-      stroke-dasharray: 17 235;
+      stroke-dasharray: 17 260;
       vector-effect: non-scaling-stroke;
-      opacity: .78;
+      opacity: .8;
       animation: portraitOrbitGlint 8s linear infinite;
     }
     .portrait-orbit-glints path:nth-child(2) { animation-duration: 10s; animation-direction: reverse; }
     .portrait-orbit-glints path:nth-child(3) { animation-duration: 12s; }
-    .portrait-caption { z-index: 5; }
+    .portrait-orbit-glints path:nth-child(4) { animation-duration: 9s; animation-direction: reverse; }
+    .portrait-index { z-index: 8; }
+    .portrait-caption { z-index: 7; }
     @keyframes portraitOrbitGlint {
       from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -1008; }
+      to { stroke-dashoffset: -1200; }
     }
     @media (prefers-reduced-motion: reduce) {
       .portrait-orbit-glints path { animation: none; }
     }
 
-  
     /* ── MOBILE ORBIT STAGE: CENTER PORTRAIT, KEEP THE ORBITS AROUND IT ── */
     @media (max-width: 600px) {
       .hero {
@@ -1184,6 +1194,25 @@
       .primary-btn, .quiet-btn { padding: 11px 14px; font-size: 11px; }
       .hero-footnote { margin-top: 22px; font-size: 10px; }
     }
+    /* Mobile keeps the same portrait/orbit depth stack; scale the orbit with the card. */
+    @media (max-width: 600px) {
+      .portrait-wrap {
+        width: min(52%, 188px);
+        overflow: visible;
+        z-index: 3 !important;
+      }
+      .portrait-frame { z-index: 2; }
+      .portrait-orbit-overlay {
+        left: -56%;
+        top: -24%;
+        width: 212%;
+        height: 148%;
+        opacity: .92;
+      }
+      .portrait-index { z-index: 8; }
+      .portrait-caption { z-index: 7; }
+    }
+
 </style>
 </head>
 <body>
@@ -1228,34 +1257,37 @@
           <div class="portrait-frame">
             <div class="portrait-loading" id="portraitLoading">SAEID / WORDS</div>
             <img id="profilePhoto" alt="Portrait of Amir Saeid Dehghan">
-            <svg class="portrait-orbit-overlay" viewBox="0 0 220 420" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="portraitOrbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ef8a78"/>
-                  <stop offset="48%" stop-color="#39bdb7"/>
-                  <stop offset="100%" stop-color="#a28bea"/>
-                </linearGradient>
-                <filter id="portraitOrbitGlow" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="1.5" result="blur"/>
-                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-              <g class="portrait-orbit-lines" filter="url(#portraitOrbitGlow)">
-                <path class="portrait-orbit-line" d="M-30 112 C27 25 121 18 250 129"/>
-                <path class="portrait-orbit-line" d="M-30 290 C39 201 142 205 252 310"/>
-                <path class="portrait-orbit-line portrait-orbit-line-tall" d="M54 -28 C145 74 52 166 144 248 S171 356 197 448"/>
-              </g>
-              <g class="portrait-orbit-glints">
-                <path d="M-30 112 C27 25 121 18 250 129"/>
-                <path d="M-30 290 C39 201 142 205 252 310"/>
-                <path d="M54 -28 C145 74 52 166 144 248 S171 356 197 448"/>
-              </g>
-            </svg>
+
             <div class="portrait-caption">
               <small>THE PERSON BEHIND THE WORDS</small>
               <strong>AMIR SAEID DEHGHAN</strong>
             </div>
           </div>
+          <svg class="portrait-orbit-overlay" viewBox="0 0 460 520" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="portraitOrbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ef8a78"/>
+                <stop offset="48%" stop-color="#39bdb7"/>
+                <stop offset="100%" stop-color="#a28bea"/>
+              </linearGradient>
+              <filter id="portraitOrbitGlow" x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="1.25" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g class="portrait-orbit-lines" filter="url(#portraitOrbitGlow)">
+              <path class="portrait-orbit-line" d="M22 130 C112 32 265 48 420 150 C520 230 370 388 250 430 C110 480 -5 300 22 130"/>
+              <path class="portrait-orbit-line" d="M15 382 C105 310 140 176 215 174 S340 279 442 118"/>
+              <path class="portrait-orbit-line portrait-orbit-line-tall" d="M95 18 C195 145 80 275 190 400 S330 490 377 510"/>
+              <path class="portrait-orbit-line" d="M26 104 C130 155 145 315 240 333 S365 260 432 360"/>
+            </g>
+            <g class="portrait-orbit-glints">
+              <path d="M22 130 C112 32 265 48 420 150 C520 230 370 388 250 430 C110 480 -5 300 22 130"/>
+              <path d="M15 382 C105 310 140 176 215 174 S340 279 442 118"/>
+              <path d="M95 18 C195 145 80 275 190 400 S330 490 377 510"/>
+              <path d="M26 104 C130 155 145 315 240 333 S365 260 432 360"/>
+            </g>
+          </svg>
           <span class="portrait-side-note">A LITTLE PIECE OF MY WORLD</span>
         </div>
       </section>
