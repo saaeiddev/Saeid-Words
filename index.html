@@ -1214,7 +1214,7 @@
     }
 
 
-    /* FINAL PORTRAIT ORBIT SYSTEM — TRUE ELLIPTICAL DEPTH */
+    /* FINAL PORTRAIT ORBIT SYSTEM — SATURN-STYLE RINGS */
     .hero { position: relative !important; isolation: isolate; }
     .three-stage { z-index: 0 !important; }
     .hero-copy { position: relative; z-index: 6 !important; }
@@ -1223,16 +1223,15 @@
       position: absolute !important;
       left: 50% !important;
       top: 50% !important;
-      width: clamp(350px, 38vw, 470px) !important;
-      height: clamp(410px, 46vw, 510px) !important;
+      width: clamp(350px, 40vw, 490px) !important;
+      height: clamp(410px, 47vw, 520px) !important;
       margin: 0 !important;
       transform: translate(-50%, -50%) !important;
       animation: none !important;
       overflow: visible !important;
       z-index: 3 !important;
     }
-    .portrait-orbit-back,
-    .portrait-orbit-front {
+    .saturn-orbit {
       position: absolute !important;
       inset: 0 !important;
       display: block !important;
@@ -1241,7 +1240,7 @@
       overflow: visible !important;
       pointer-events: none !important;
     }
-    .portrait-orbit-back { z-index: 1 !important; }
+    .saturn-orbit-back { z-index: 1 !important; }
     .portrait-card-shell {
       position: absolute !important;
       left: 50% !important;
@@ -1269,66 +1268,66 @@
       left: -17px !important;
       width: 54px !important;
       height: 54px !important;
-      z-index: 5 !important;
+      z-index: 6 !important;
     }
     .portrait-caption {
       position: absolute !important;
       left: 13px !important;
       right: 13px !important;
       bottom: 17px !important;
-      z-index: 4 !important;
+      z-index: 5 !important;
       color: #fff;
       pointer-events: none;
     }
     .portrait-caption small { font-size: 7px; letter-spacing: 1px; }
     .portrait-caption strong { font-size: 9px; letter-spacing: .3px; }
 
-    .orbit-back-lines, .orbit-front-lines { fill: none; }
-    .orbit-ellipse {
-      stroke-width: 1.45;
+    .saturn-ring-back, .saturn-ring-front { fill: none; }
+    .saturn-track {
+      fill: none;
+      stroke: url(#saturnRingGradient);
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
-      stroke-dasharray: 3 2;
-      filter: url(#orbitBackGlow);
     }
-    .orbit-ellipse-a { stroke: url(#orbitBackA); opacity: .8; }
-    .orbit-ellipse-b { stroke: url(#orbitBackB); opacity: .69; stroke-width: 1.25; }
-    .orbit-ellipse-c { stroke: url(#orbitBackA); opacity: .58; stroke-width: 1.1; }
-    .orbit-glyph {
+    .saturn-track-outer { stroke-width: 7; opacity: .20; }
+    .saturn-track-middle { stroke-width: 5; opacity: .36; }
+    .saturn-track-inner { stroke-width: 3; opacity: .56; }
+    .saturn-track-glint {
+      stroke: url(#saturnRingHighlight);
+      stroke-width: 1.1;
+      stroke-dasharray: 26 520;
+      opacity: .8;
+      animation: saturnRingShimmer 13s linear infinite;
+    }
+    .saturn-ring-front .saturn-track-outer { opacity: .42; }
+    .saturn-ring-front .saturn-track-middle { opacity: .69; }
+    .saturn-ring-front .saturn-track-inner { opacity: .86; }
+    .saturn-ring-front .saturn-track-glint { opacity: 1; stroke-width: 1.35; }
+    .saturn-orbit-front { z-index: 3 !important; }
+
+    .saturn-letter {
       font-family: "Vazirmatn", sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      stroke: rgba(255,255,255,.58);
-      stroke-width: .45px;
+      font-size: 23px;
+      font-weight: 800;
+      stroke: rgba(255,255,255,.75);
+      stroke-width: .7px;
       paint-order: stroke fill;
     }
-    .orbit-glyph-coral { fill: #e87970; }
-    .orbit-glyph-teal { fill: #279f9e; }
-    .orbit-glyph-violet { fill: #8d78ce; }
-    .orbit-glyph-gold { fill: #cc9743; }
+    .saturn-letter-coral { fill: #dc716d; }
+    .saturn-letter-teal { fill: #218f90; }
+    .saturn-letter-violet { fill: #8171c5; }
+    .saturn-letter-gold { fill: #b78337; }
+    .saturn-glyphs-front .saturn-letter { filter: drop-shadow(0 0 5px rgba(255,255,255,.8)); }
 
-    .portrait-orbit-front {
-      z-index: 3 !important;
-      clip-path: inset(13% 29% 13% 29% round 22px);
-      opacity: .92;
+    @keyframes saturnRingShimmer {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -1200; }
     }
-    .orbit-front-line {
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-      opacity: .94;
-      filter: drop-shadow(0 0 2px rgba(77,174,180,.20));
-    }
-    .orbit-front-line-b { stroke-width: 1.35; opacity: .82; }
-    .orbit-front-line-c { stroke-width: 1.1; opacity: .72; }
 
     @media (max-width: 850px) and (min-width: 601px) {
-      .portrait-wrap { width:clamp(300px,39vw,390px) !important; height:clamp(370px,48vw,430px) !important; }
+      .portrait-wrap { width:clamp(310px,41vw,400px) !important; height:clamp(370px,48vw,440px) !important; }
       .portrait-card-shell { width:clamp(145px,19vw,170px) !important; height:clamp(285px,36vw,325px) !important; }
-      .portrait-orbit-front { clip-path:inset(12% 29% 12% 29% round 20px); }
     }
 
     @media (max-width: 600px) {
@@ -1341,25 +1340,27 @@
         gap: 0 !important;
         overflow: hidden !important;
       }
-      .three-stage { inset:0 -18% auto -18% !important; height:390px !important; opacity:.35 !important; z-index:0 !important; }
+      .three-stage { inset:0 -18% auto -18% !important; height:390px !important; opacity:.30 !important; z-index:0 !important; }
       .portrait-wrap {
         position: relative !important;
         left: auto !important;
         top: auto !important;
-        width: min(94vw,390px) !important;
-        height: clamp(350px,100vw,405px) !important;
+        width: min(94vw,400px) !important;
+        height: clamp(350px,100vw,410px) !important;
         margin: 0 auto 10px !important;
         transform: none !important;
         order: -1;
         z-index: 3 !important;
       }
-      .portrait-card-shell { width:min(44vw,174px) !important; height:clamp(245px,72vw,290px) !important; }
+      .portrait-card-shell {
+        width: min(44vw,174px) !important;
+        height: clamp(245px,72vw,290px) !important;
+      }
       .portrait-frame { border-radius:21px !important; transform:none !important; }
       .portrait-index { top:-13px !important; left:-14px !important; width:50px !important; height:50px !important; }
       .portrait-caption { left:11px !important; right:11px !important; bottom:13px !important; }
       .portrait-caption small { font-size:6px; letter-spacing:.7px; }
       .portrait-caption strong { font-size:8px; letter-spacing:.1px; }
-      .portrait-orbit-front { clip-path:inset(14% 27% 14% 27% round 20px); opacity:.96; }
       .hero-copy { order:0; width:100% !important; padding:10px 3px 0 !important; position:relative; z-index:6 !important; }
       .hero h1 { font-size:clamp(38px,11vw,46px); }
       .hero-lead { font-size:13px; line-height:2; }
@@ -1368,7 +1369,10 @@
       .primary-btn,.quiet-btn { padding:11px 14px; font-size:11px; }
     }
 
-    @media (prefers-reduced-motion: reduce) { .orbit-glyph animate { display:none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .saturn-track-glint { animation:none !important; }
+      .saturn-letter animate { display:none; }
+    }
 
 </style>
 </head>
@@ -1410,46 +1414,52 @@
         </div>
 
         <div class="portrait-wrap">
-          <!-- Rear elliptical orbits, behind the author card. -->
-          <svg class="portrait-orbit-back" viewBox="0 0 560 520" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Saturn-style elliptical ring system: rear half is behind the author card. -->
+          <svg class="saturn-orbit saturn-orbit-back" viewBox="0 0 560 520" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="orbitBackA" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e99a83"/>
-                <stop offset="48%" stop-color="#d8b27f"/>
-                <stop offset="100%" stop-color="#53bdb7"/>
+              <linearGradient id="saturnRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#df9a85"/>
+                <stop offset="32%" stop-color="#d7b17d"/>
+                <stop offset="66%" stop-color="#58bcb7"/>
+                <stop offset="100%" stop-color="#9789d8"/>
               </linearGradient>
-              <linearGradient id="orbitBackB" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#8f83d8"/>
-                <stop offset="52%" stop-color="#63c5c2"/>
-                <stop offset="100%" stop-color="#e5a2bd"/>
+              <linearGradient id="saturnRingHighlight" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e9a1bd"/>
+                <stop offset="50%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#63c7c1"/>
               </linearGradient>
-              <filter id="orbitBackGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <filter id="saturnRingGlow" x="-40%" y="-50%" width="180%" height="200%">
                 <feGaussianBlur stdDeviation="2.2" result="blur"/>
                 <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
-              <filter id="orbitGlyphGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <filter id="saturnLetterGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
                 <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
+              <clipPath id="saturnRearHalf" clipPathUnits="userSpaceOnUse">
+                <polygon points="0,0 560,0 560,185 0,335"/>
+              </clipPath>
+              <clipPath id="saturnFrontHalf" clipPathUnits="userSpaceOnUse">
+                <polygon points="0,335 560,185 560,520 0,520"/>
+              </clipPath>
+
+              <!-- Three concentric, wide ellipses share one tilted ring plane. -->
+              <path id="saturnRingOuter" d="M 25 260 A 255 125 0 1 1 535 260 A 255 125 0 1 1 25 260" transform="rotate(-16 280 260)"/>
+              <path id="saturnRingMiddle" d="M 43 260 A 237 111 0 1 1 517 260 A 237 111 0 1 1 43 260" transform="rotate(-16 280 260)"/>
+              <path id="saturnRingInner" d="M 63 260 A 217 97 0 1 1 497 260 A 217 97 0 1 1 63 260" transform="rotate(-16 280 260)"/>
             </defs>
-            <g class="orbit-back-lines" filter="url(#orbitBackGlow)">
-              <path id="orbitPathA" class="orbit-ellipse orbit-ellipse-a"
-                d="M 280 25 A 145 235 0 1 1 280 495 A 145 235 0 1 1 280 25"
-                transform="rotate(-24 280 260)"/>
-              <path id="orbitPathB" class="orbit-ellipse orbit-ellipse-b"
-                d="M 280 15 A 120 245 0 1 1 280 505 A 120 245 0 1 1 280 15"
-                transform="rotate(32 280 260)"/>
-              <path id="orbitPathC" class="orbit-ellipse orbit-ellipse-c"
-                d="M 280 40 A 175 220 0 1 1 280 480 A 175 220 0 1 1 280 40"
-                transform="rotate(62 280 260)"/>
+
+            <g class="saturn-ring-back" clip-path="url(#saturnRearHalf)" filter="url(#saturnRingGlow)">
+              <use href="#saturnRingOuter" class="saturn-track saturn-track-outer"/>
+              <use href="#saturnRingMiddle" class="saturn-track saturn-track-middle"/>
+              <use href="#saturnRingInner" class="saturn-track saturn-track-inner"/>
+              <use href="#saturnRingOuter" class="saturn-track-glint"/>
             </g>
-            <g class="orbit-glyphs" filter="url(#orbitGlyphGlow)">
-              <text class="orbit-glyph orbit-glyph-coral"><textPath href="#orbitPathA" startOffset="8%">ش<animate attributeName="startOffset" from="8%" to="98%" dur="32s" repeatCount="indefinite"/></textPath></text>
-              <text class="orbit-glyph orbit-glyph-teal"><textPath href="#orbitPathA" startOffset="57%">ن<animate attributeName="startOffset" from="57%" to="147%" dur="36s" repeatCount="indefinite"/></textPath></text>
-              <text class="orbit-glyph orbit-glyph-violet"><textPath href="#orbitPathB" startOffset="27%">ج<animate attributeName="startOffset" from="27%" to="117%" dur="34s" repeatCount="indefinite"/></textPath></text>
-              <text class="orbit-glyph orbit-glyph-gold"><textPath href="#orbitPathB" startOffset="76%">و<animate attributeName="startOffset" from="76%" to="166%" dur="39s" repeatCount="indefinite"/></textPath></text>
-              <text class="orbit-glyph orbit-glyph-teal"><textPath href="#orbitPathC" startOffset="12%">م<animate attributeName="startOffset" from="12%" to="102%" dur="30s" repeatCount="indefinite"/></textPath></text>
-              <text class="orbit-glyph orbit-glyph-coral"><textPath href="#orbitPathC" startOffset="62%">ع<animate attributeName="startOffset" from="62%" to="152%" dur="37s" repeatCount="indefinite"/></textPath></text>
+            <g class="saturn-glyphs saturn-glyphs-back" clip-path="url(#saturnRearHalf)" filter="url(#saturnLetterGlow)">
+              <text class="saturn-letter saturn-letter-coral"><textPath href="#saturnRingOuter" startOffset="12%">ش<animate attributeName="startOffset" from="12%" to="112%" dur="34s" repeatCount="indefinite"/></textPath></text>
+              <text class="saturn-letter saturn-letter-teal"><textPath href="#saturnRingOuter" startOffset="66%">ن<animate attributeName="startOffset" from="66%" to="166%" dur="39s" repeatCount="indefinite"/></textPath></text>
+              <text class="saturn-letter saturn-letter-violet"><textPath href="#saturnRingMiddle" startOffset="35%">ج<animate attributeName="startOffset" from="35%" to="135%" dur="37s" repeatCount="indefinite"/></textPath></text>
+              <text class="saturn-letter saturn-letter-gold"><textPath href="#saturnRingInner" startOffset="81%">و<animate attributeName="startOffset" from="81%" to="181%" dur="32s" repeatCount="indefinite"/></textPath></text>
             </g>
           </svg>
 
@@ -1465,30 +1475,19 @@
             </div>
           </div>
 
-          <!-- Matching ellipse sections, clipped to the photograph area only. -->
-          <svg class="portrait-orbit-front" viewBox="0 0 560 520" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="orbitFrontA" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ed9b83"/>
-                <stop offset="50%" stop-color="#58c7c1"/>
-                <stop offset="100%" stop-color="#a18bdf"/>
-              </linearGradient>
-              <linearGradient id="orbitFrontB" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#eaa0bd"/>
-                <stop offset="55%" stop-color="#62c9c4"/>
-                <stop offset="100%" stop-color="#efbd78"/>
-              </linearGradient>
-            </defs>
-            <g class="orbit-front-lines">
-              <path class="orbit-front-line" stroke="url(#orbitFrontA)"
-                d="M 280 25 A 145 235 0 1 1 280 495 A 145 235 0 1 1 280 25"
-                transform="rotate(-18 280 260)"/>
-              <path class="orbit-front-line orbit-front-line-b" stroke="url(#orbitFrontB)"
-                d="M 280 15 A 120 245 0 1 1 280 505 A 120 245 0 1 1 280 15"
-                transform="rotate(32 280 260)"/>
-              <path class="orbit-front-line orbit-front-line-c" stroke="url(#orbitFrontA)"
-                d="M 280 40 A 175 220 0 1 1 280 480 A 175 220 0 1 1 280 40"
-                transform="rotate(-49 280 260)"/>
+          <!-- The same ellipses continue across the front of the portrait. -->
+          <svg class="saturn-orbit saturn-orbit-front" viewBox="0 0 560 520" preserveAspectRatio="none" aria-hidden="true">
+            <g class="saturn-ring-front" clip-path="url(#saturnFrontHalf)" filter="url(#saturnRingGlow)">
+              <use href="#saturnRingOuter" class="saturn-track saturn-track-outer"/>
+              <use href="#saturnRingMiddle" class="saturn-track saturn-track-middle"/>
+              <use href="#saturnRingInner" class="saturn-track saturn-track-inner"/>
+              <use href="#saturnRingOuter" class="saturn-track-glint"/>
+            </g>
+            <g class="saturn-glyphs saturn-glyphs-front" clip-path="url(#saturnFrontHalf)" filter="url(#saturnLetterGlow)">
+              <text class="saturn-letter saturn-letter-coral"><textPath href="#saturnRingOuter" startOffset="12%">ش<animate attributeName="startOffset" from="12%" to="112%" dur="34s" repeatCount="indefinite"/></textPath></text>
+              <text class="saturn-letter saturn-letter-teal"><textPath href="#saturnRingOuter" startOffset="66%">ن<animate attributeName="startOffset" from="66%" to="166%" dur="39s" repeatCount="indefinite"/></textPath></text>
+              <text class="saturn-letter saturn-letter-violet"><textPath href="#saturnRingMiddle" startOffset="35%">ج<animate attributeName="startOffset" from="35%" to="135%" dur="37s" repeatCount="indefinite"/></textPath></text>
+              <text class="saturn-letter saturn-letter-gold"><textPath href="#saturnRingInner" startOffset="81%">و<animate attributeName="startOffset" from="81%" to="181%" dur="32s" repeatCount="indefinite"/></textPath></text>
             </g>
           </svg>
           <span class="portrait-side-note">A LITTLE PIECE OF MY WORLD</span>
