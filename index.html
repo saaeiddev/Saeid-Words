@@ -1214,7 +1214,7 @@
     }
 
 
-    /* FINAL PORTRAIT ORBIT SYSTEM — CLEAN REBUILD */
+    /* FINAL PORTRAIT ORBIT SYSTEM — TRUE ELLIPTICAL DEPTH */
     .hero { position: relative !important; isolation: isolate; }
     .three-stage { z-index: 0 !important; }
     .hero-copy { position: relative; z-index: 6 !important; }
@@ -1230,9 +1230,9 @@
       animation: none !important;
       overflow: visible !important;
       z-index: 3 !important;
-      filter: drop-shadow(0 18px 34px rgba(100,77,107,.11));
     }
-    .portrait-orbit-overlay {
+    .portrait-orbit-back,
+    .portrait-orbit-front {
       position: absolute !important;
       inset: 0 !important;
       display: block !important;
@@ -1240,42 +1240,16 @@
       height: 100% !important;
       overflow: visible !important;
       pointer-events: none !important;
-      z-index: 3 !important;
     }
-    .orbit-rings { fill: none; }
-    .orbit-ring {
-      stroke-width: 1.55;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: .8;
-      vector-effect: non-scaling-stroke;
-      filter: url(#orbitGlow);
-      stroke-dasharray: 4 3;
-    }
-    .orbit-ring-a { stroke: url(#orbitStrokeA); }
-    .orbit-ring-b { stroke: url(#orbitStrokeB); opacity: .67; stroke-width: 1.3; }
-    .orbit-ring-c { stroke: url(#orbitStrokeA); opacity: .55; stroke-width: 1.1; }
-    .orbit-letter {
-      font-family: "Vazirmatn", sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      paint-order: stroke fill;
-      stroke: rgba(255,255,255,.62);
-      stroke-width: .5px;
-    }
-    .orbit-letter-coral { fill: #e87970; }
-    .orbit-letter-teal { fill: #279f9e; }
-    .orbit-letter-violet { fill: #8d78ce; }
-
+    .portrait-orbit-back { z-index: 1 !important; }
     .portrait-card-shell {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: clamp(158px, 17vw, 194px);
-      height: clamp(310px, 35vw, 375px);
-      transform: translate(-50%, -50%);
-      z-index: 2;
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      width: clamp(158px, 17vw, 194px) !important;
+      height: clamp(310px, 35vw, 375px) !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 2 !important;
     }
     .portrait-frame {
       position: absolute !important;
@@ -1286,14 +1260,9 @@
       border-radius: 23px !important;
       z-index: 2 !important;
       transform: rotateY(-5deg) rotateX(1deg) !important;
-      box-shadow: 0 24px 58px rgba(76,54,78,.2), 0 0 0 1px rgba(255,255,255,.8);
+      box-shadow: 0 24px 58px rgba(76,54,78,.2), 0 0 0 1px rgba(255,255,255,.82);
     }
-    #profilePhoto {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 24%;
-    }
+    #profilePhoto { width:100%; height:100%; object-fit:cover; object-position:center 24%; }
     .portrait-index {
       position: absolute !important;
       top: -15px !important;
@@ -1313,17 +1282,53 @@
     }
     .portrait-caption small { font-size: 7px; letter-spacing: 1px; }
     .portrait-caption strong { font-size: 9px; letter-spacing: .3px; }
-    .portrait-side-note { display: none !important; }
+
+    .orbit-back-lines, .orbit-front-lines { fill: none; }
+    .orbit-ellipse {
+      stroke-width: 1.45;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 3 2;
+      filter: url(#orbitBackGlow);
+    }
+    .orbit-ellipse-a { stroke: url(#orbitBackA); opacity: .8; }
+    .orbit-ellipse-b { stroke: url(#orbitBackB); opacity: .69; stroke-width: 1.25; }
+    .orbit-ellipse-c { stroke: url(#orbitBackA); opacity: .58; stroke-width: 1.1; }
+    .orbit-glyph {
+      font-family: "Vazirmatn", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      stroke: rgba(255,255,255,.58);
+      stroke-width: .45px;
+      paint-order: stroke fill;
+    }
+    .orbit-glyph-coral { fill: #e87970; }
+    .orbit-glyph-teal { fill: #279f9e; }
+    .orbit-glyph-violet { fill: #8d78ce; }
+    .orbit-glyph-gold { fill: #cc9743; }
+
+    .portrait-orbit-front {
+      z-index: 3 !important;
+      clip-path: inset(13% 29% 13% 29% round 22px);
+      opacity: .92;
+    }
+    .orbit-front-line {
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      opacity: .94;
+      filter: drop-shadow(0 0 2px rgba(77,174,180,.20));
+    }
+    .orbit-front-line-b { stroke-width: 1.35; opacity: .82; }
+    .orbit-front-line-c { stroke-width: 1.1; opacity: .72; }
 
     @media (max-width: 850px) and (min-width: 601px) {
-      .portrait-wrap {
-        width: clamp(300px, 39vw, 390px) !important;
-        height: clamp(370px, 48vw, 430px) !important;
-      }
-      .portrait-card-shell {
-        width: clamp(145px, 19vw, 170px);
-        height: clamp(285px, 36vw, 325px);
-      }
+      .portrait-wrap { width:clamp(300px,39vw,390px) !important; height:clamp(370px,48vw,430px) !important; }
+      .portrait-card-shell { width:clamp(145px,19vw,170px) !important; height:clamp(285px,36vw,325px) !important; }
+      .portrait-orbit-front { clip-path:inset(12% 29% 12% 29% round 20px); }
     }
 
     @media (max-width: 600px) {
@@ -1336,62 +1341,34 @@
         gap: 0 !important;
         overflow: hidden !important;
       }
-      .three-stage {
-        inset: 0 -18% auto -18% !important;
-        height: 390px !important;
-        opacity: .45 !important;
-        z-index: 0 !important;
-      }
+      .three-stage { inset:0 -18% auto -18% !important; height:390px !important; opacity:.35 !important; z-index:0 !important; }
       .portrait-wrap {
         position: relative !important;
         left: auto !important;
         top: auto !important;
-        width: min(94vw, 390px) !important;
-        height: clamp(350px, 100vw, 405px) !important;
+        width: min(94vw,390px) !important;
+        height: clamp(350px,100vw,405px) !important;
         margin: 0 auto 10px !important;
         transform: none !important;
         order: -1;
         z-index: 3 !important;
       }
-      .portrait-card-shell {
-        width: min(44vw, 174px);
-        height: clamp(245px, 72vw, 290px);
-      }
-      .portrait-frame {
-        border-radius: 21px !important;
-        transform: none !important;
-      }
-      .portrait-index {
-        top: -13px !important;
-        left: -14px !important;
-        width: 50px !important;
-        height: 50px !important;
-      }
-      .portrait-caption {
-        left: 11px !important;
-        right: 11px !important;
-        bottom: 13px !important;
-      }
-      .portrait-caption small { font-size: 6px; letter-spacing: .7px; }
-      .portrait-caption strong { font-size: 8px; letter-spacing: .1px; }
-      .hero-copy {
-        order: 0;
-        width: 100% !important;
-        padding: 10px 3px 0 !important;
-        position: relative;
-        z-index: 6 !important;
-      }
-      .hero h1 { font-size: clamp(38px, 11vw, 46px); }
-      .hero-lead { font-size: 13px; line-height: 2; }
-      .hero-en { font-size: 11px; }
-      .hero-actions { margin-top: 22px; gap: 9px; }
-      .primary-btn, .quiet-btn { padding: 11px 14px; font-size: 11px; }
-      .portrait-orbit-overlay { opacity: .98; }
+      .portrait-card-shell { width:min(44vw,174px) !important; height:clamp(245px,72vw,290px) !important; }
+      .portrait-frame { border-radius:21px !important; transform:none !important; }
+      .portrait-index { top:-13px !important; left:-14px !important; width:50px !important; height:50px !important; }
+      .portrait-caption { left:11px !important; right:11px !important; bottom:13px !important; }
+      .portrait-caption small { font-size:6px; letter-spacing:.7px; }
+      .portrait-caption strong { font-size:8px; letter-spacing:.1px; }
+      .portrait-orbit-front { clip-path:inset(14% 27% 14% 27% round 20px); opacity:.96; }
+      .hero-copy { order:0; width:100% !important; padding:10px 3px 0 !important; position:relative; z-index:6 !important; }
+      .hero h1 { font-size:clamp(38px,11vw,46px); }
+      .hero-lead { font-size:13px; line-height:2; }
+      .hero-en { font-size:11px; }
+      .hero-actions { margin-top:22px; gap:9px; }
+      .primary-btn,.quiet-btn { padding:11px 14px; font-size:11px; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .orbit-letter animate { display: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .orbit-glyph animate { display:none; } }
 
 </style>
 </head>
@@ -1433,54 +1410,46 @@
         </div>
 
         <div class="portrait-wrap">
-          <svg class="portrait-orbit-overlay" viewBox="0 0 560 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <!-- Rear elliptical orbits, behind the author card. -->
+          <svg class="portrait-orbit-back" viewBox="0 0 560 520" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="orbitStrokeA" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ef8c79"/>
-                <stop offset="48%" stop-color="#e6b56f"/>
-                <stop offset="100%" stop-color="#56bdb8"/>
+              <linearGradient id="orbitBackA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e99a83"/>
+                <stop offset="48%" stop-color="#d8b27f"/>
+                <stop offset="100%" stop-color="#53bdb7"/>
               </linearGradient>
-              <linearGradient id="orbitStrokeB" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#8d8ae5"/>
-                <stop offset="52%" stop-color="#68c9c4"/>
-                <stop offset="100%" stop-color="#e9a1bc"/>
+              <linearGradient id="orbitBackB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8f83d8"/>
+                <stop offset="52%" stop-color="#63c5c2"/>
+                <stop offset="100%" stop-color="#e5a2bd"/>
               </linearGradient>
-              <filter id="orbitGlow" x="-60%" y="-60%" width="220%" height="220%">
-                <feGaussianBlur stdDeviation="3" result="softGlow"/>
-                <feMerge>
-                  <feMergeNode in="softGlow"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
+              <filter id="orbitBackGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
-              <filter id="orbitLetterGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="4" result="letterGlow"/>
-                <feMerge>
-                  <feMergeNode in="letterGlow"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
+              <filter id="orbitGlyphGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
             </defs>
-
-            <g class="orbit-rings">
-              <path id="orbitPathA" class="orbit-ring orbit-ring-a"
-                d="M 54,270 C 44,142 144,56 280,48 C 424,40 520,132 514,264 C 508,399 406,478 272,474 C 140,470 64,387 54,270 Z"/>
-              <path id="orbitPathB" class="orbit-ring orbit-ring-b"
-                d="M 78,126 C 190,25 373,48 473,166 C 572,282 477,424 329,461 C 179,498 46,390 49,252 C 50,201 59,157 78,126 Z"/>
-              <path id="orbitPathC" class="orbit-ring orbit-ring-c"
-                d="M 30,337 C 102,211 244,112 387,125 C 516,137 569,248 485,351 C 399,456 229,464 112,405 C 67,383 39,361 30,337 Z"/>
+            <g class="orbit-back-lines" filter="url(#orbitBackGlow)">
+              <path id="orbitPathA" class="orbit-ellipse orbit-ellipse-a"
+                d="M 55 260 A 225 178 0 1 1 505 260 A 225 178 0 1 1 55 260"
+                transform="rotate(-18 280 260)"/>
+              <path id="orbitPathB" class="orbit-ellipse orbit-ellipse-b"
+                d="M 90 260 A 190 222 0 1 1 470 260 A 190 222 0 1 1 90 260"
+                transform="rotate(32 280 260)"/>
+              <path id="orbitPathC" class="orbit-ellipse orbit-ellipse-c"
+                d="M 112 260 A 168 230 0 1 1 448 260 A 168 230 0 1 1 112 260"
+                transform="rotate(-49 280 260)"/>
             </g>
-
-            <g class="orbit-letter orbit-letter-coral" filter="url(#orbitLetterGlow)">
-              <text text-anchor="middle"><textPath href="#orbitPathA" startOffset="7%">ش<animate attributeName="startOffset" from="7%" to="97%" dur="27s" repeatCount="indefinite"/></textPath></text>
-              <text text-anchor="middle"><textPath href="#orbitPathB" startOffset="48%">ج<animate attributeName="startOffset" from="48%" to="138%" dur="32s" repeatCount="indefinite"/></textPath></text>
-            </g>
-            <g class="orbit-letter orbit-letter-teal" filter="url(#orbitLetterGlow)">
-              <text text-anchor="middle"><textPath href="#orbitPathA" startOffset="56%">ن<animate attributeName="startOffset" from="56%" to="146%" dur="30s" repeatCount="indefinite"/></textPath></text>
-              <text text-anchor="middle"><textPath href="#orbitPathC" startOffset="24%">و<animate attributeName="startOffset" from="24%" to="114%" dur="25s" repeatCount="indefinite"/></textPath></text>
-            </g>
-            <g class="orbit-letter orbit-letter-violet" filter="url(#orbitLetterGlow)">
-              <text text-anchor="middle"><textPath href="#orbitPathB" startOffset="78%">م<animate attributeName="startOffset" from="78%" to="168%" dur="35s" repeatCount="indefinite"/></textPath></text>
-              <text text-anchor="middle"><textPath href="#orbitPathC" startOffset="68%">ع<animate attributeName="startOffset" from="68%" to="158%" dur="29s" repeatCount="indefinite"/></textPath></text>
+            <g class="orbit-glyphs" filter="url(#orbitGlyphGlow)">
+              <text class="orbit-glyph orbit-glyph-coral"><textPath href="#orbitPathA" startOffset="8%">ش<animate attributeName="startOffset" from="8%" to="98%" dur="32s" repeatCount="indefinite"/></textPath></text>
+              <text class="orbit-glyph orbit-glyph-teal"><textPath href="#orbitPathA" startOffset="57%">ن<animate attributeName="startOffset" from="57%" to="147%" dur="36s" repeatCount="indefinite"/></textPath></text>
+              <text class="orbit-glyph orbit-glyph-violet"><textPath href="#orbitPathB" startOffset="27%">ج<animate attributeName="startOffset" from="27%" to="117%" dur="34s" repeatCount="indefinite"/></textPath></text>
+              <text class="orbit-glyph orbit-glyph-gold"><textPath href="#orbitPathB" startOffset="76%">و<animate attributeName="startOffset" from="76%" to="166%" dur="39s" repeatCount="indefinite"/></textPath></text>
+              <text class="orbit-glyph orbit-glyph-teal"><textPath href="#orbitPathC" startOffset="12%">م<animate attributeName="startOffset" from="12%" to="102%" dur="30s" repeatCount="indefinite"/></textPath></text>
+              <text class="orbit-glyph orbit-glyph-coral"><textPath href="#orbitPathC" startOffset="62%">ع<animate attributeName="startOffset" from="62%" to="152%" dur="37s" repeatCount="indefinite"/></textPath></text>
             </g>
           </svg>
 
@@ -1495,6 +1464,33 @@
               </div>
             </div>
           </div>
+
+          <!-- Matching ellipse sections, clipped to the photograph area only. -->
+          <svg class="portrait-orbit-front" viewBox="0 0 560 520" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitFrontA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ed9b83"/>
+                <stop offset="50%" stop-color="#58c7c1"/>
+                <stop offset="100%" stop-color="#a18bdf"/>
+              </linearGradient>
+              <linearGradient id="orbitFrontB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#eaa0bd"/>
+                <stop offset="55%" stop-color="#62c9c4"/>
+                <stop offset="100%" stop-color="#efbd78"/>
+              </linearGradient>
+            </defs>
+            <g class="orbit-front-lines">
+              <path class="orbit-front-line" stroke="url(#orbitFrontA)"
+                d="M 55 260 A 225 178 0 1 1 505 260 A 225 178 0 1 1 55 260"
+                transform="rotate(-18 280 260)"/>
+              <path class="orbit-front-line orbit-front-line-b" stroke="url(#orbitFrontB)"
+                d="M 90 260 A 190 222 0 1 1 470 260 A 190 222 0 1 1 90 260"
+                transform="rotate(32 280 260)"/>
+              <path class="orbit-front-line orbit-front-line-c" stroke="url(#orbitFrontA)"
+                d="M 112 260 A 168 230 0 1 1 448 260 A 168 230 0 1 1 112 260"
+                transform="rotate(-49 280 260)"/>
+            </g>
+          </svg>
           <span class="portrait-side-note">A LITTLE PIECE OF MY WORLD</span>
         </div>
       </section>
