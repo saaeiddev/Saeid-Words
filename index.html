@@ -965,6 +965,96 @@
       .portrait-wrap { animation:none !important; }
     }
 
+  
+    /* ── CENTER THE AUTHOR PORTRAIT INSIDE THE ORBITAL LETTERS ── */
+    @media (min-width: 601px) {
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+      }
+      .hero-copy {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 440px);
+        justify-self: start;
+        position: relative;
+        z-index: 5;
+      }
+      .portrait-wrap {
+        grid-column: auto;
+        grid-row: auto;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(150px, 16vw, 190px);
+        margin: 0;
+        z-index: 3;
+        justify-self: auto;
+        transform: translate(-50%, -50%);
+        animation: none;
+      }
+      .portrait-frame {
+        height: clamp(300px, 34vw, 370px);
+        min-height: 0;
+        border-radius: 24px;
+        animation: centeredCardFloat 7s ease-in-out infinite;
+      }
+      .portrait-index {
+        width: 58px;
+        height: 58px;
+        top: 17px;
+        left: -18px;
+      }
+      .portrait-index b { font-size: 16px; }
+      .portrait-index span { font-size: 7px; }
+      .portrait-caption { bottom: 18px; right: 16px; left: 16px; }
+      .portrait-caption small { font-size: 7px; letter-spacing: 1.3px; }
+      .portrait-caption strong { font-size: 9px; letter-spacing: .35px; }
+      .portrait-side-note { display: none; }
+      .three-stage { z-index: 0; }
+    }
+    @keyframes centeredCardFloat {
+      0%, 100% { transform: rotateY(-5deg) rotateX(1deg) translateY(0); }
+      50% { transform: rotateY(-5deg) rotateX(1deg) translateY(-7px); }
+    }
+    @media (min-width: 601px) and (max-width: 850px) {
+      .hero-copy { width: min(100%, 340px); }
+      .portrait-wrap { width: clamp(140px, 18vw, 165px); }
+      .portrait-frame { height: clamp(280px, 38vw, 320px); }
+    }
+    @media (max-width: 600px) {
+      .hero { position: relative; }
+      .portrait-wrap {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: min(52%, 188px);
+        margin: 2px auto 20px;
+        transform: none;
+        animation: none;
+        z-index: 3;
+      }
+      .portrait-frame {
+        height: 330px;
+        min-height: 0;
+        border-radius: 22px;
+        transform: none;
+        animation: none;
+      }
+      .portrait-index { width: 54px; height: 54px; left: -14px; top: 14px; }
+      .portrait-caption { bottom: 16px; right: 14px; left: 14px; }
+      .portrait-caption small { font-size: 7px; letter-spacing: 1px; }
+      .portrait-caption strong { font-size: 9px; letter-spacing: .25px; }
+      .portrait-side-note { display: none; }
+      .hero-copy { width: 100%; z-index: 4; }
+      .three-stage {
+        inset: -2% -34% auto;
+        height: 370px;
+        opacity: .9;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1428,27 +1518,9 @@
 
 
 
-      // Tiny luminous dust around the central word crystal.
-      const particleCount = 1050;
-      const particlePositions = new Float32Array(particleCount*3);
-      const particleColors = new Float32Array(particleCount*3);
-      for (let i=0;i<particleCount;i++) {
-        const radius = 2.7 + Math.random()*5.4;
-        const theta = Math.random()*Math.PI*2;
-        const phi = Math.acos(2*Math.random()-1);
-        particlePositions[i*3] = radius*Math.sin(phi)*Math.cos(theta);
-        particlePositions[i*3+1] = radius*Math.sin(phi)*Math.sin(theta);
-        particlePositions[i*3+2] = radius*Math.cos(phi);
-        const mix = Math.random();
-        particleColors[i*3] = .68 + mix*.25;
-        particleColors[i*3+1] = .58 + (1-mix)*.25;
-        particleColors[i*3+2] = .72 + (1-mix)*.22;
-      }
-      const dustGeometry = new THREE.BufferGeometry();
-      dustGeometry.setAttribute("position",new THREE.BufferAttribute(particlePositions,3));
-      dustGeometry.setAttribute("color",new THREE.BufferAttribute(particleColors,3));
-      const dust = new THREE.Points(dustGeometry,new THREE.PointsMaterial({size:.023,vertexColors:true,transparent:true,opacity:.78,sizeAttenuation:true,depthWrite:false}));
-      universe.add(dust);
+      // The central 3D dust sphere is intentionally removed; the portrait occupies this space.
+
+
 
       // Persian glyphs orbit the object as tiny 3D typographic sculptures.
       const glyphs = ["ع","ش","ن","م","ج","ز","د","و"];
@@ -1512,8 +1584,6 @@
           item.sprite.position.y=Math.sin(a)*item.radius*.72;
           item.sprite.material.rotation=Math.sin(t*.35+item.index)*.12;
         });
-        dust.rotation.y = reduceMotion?0:t*.008;
-        dust.rotation.x = reduceMotion?0:Math.sin(t*.12)*.04;
         camera.position.x=pointerX*.35;
         camera.position.y=-pointerY*.25;
         camera.lookAt(0,0,0);
