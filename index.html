@@ -1214,33 +1214,79 @@
     }
 
 
-    /* FINAL PORTRAIT ORBIT COMPOSITION — SINGLE SOURCE OF TRUTH */
+    /* FINAL PORTRAIT ORBIT SYSTEM — CLEAN REBUILD */
     .hero { position: relative !important; isolation: isolate; }
-    .three-stage { z-index: 1 !important; }
+    .three-stage { z-index: 0 !important; }
     .hero-copy { position: relative; z-index: 6 !important; }
 
     .portrait-wrap {
       position: absolute !important;
       left: 50% !important;
       top: 50% !important;
-      width: clamp(154px, 16vw, 190px) !important;
+      width: clamp(350px, 38vw, 470px) !important;
+      height: clamp(410px, 46vw, 510px) !important;
       margin: 0 !important;
       transform: translate(-50%, -50%) !important;
       animation: none !important;
       overflow: visible !important;
       z-index: 3 !important;
-      filter: drop-shadow(0 22px 38px rgba(88,68,108,.2));
+      filter: drop-shadow(0 18px 34px rgba(100,77,107,.11));
+    }
+    .portrait-orbit-overlay {
+      position: absolute !important;
+      inset: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      overflow: visible !important;
+      pointer-events: none !important;
+      z-index: 3 !important;
+    }
+    .orbit-rings { fill: none; }
+    .orbit-ring {
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .8;
+      vector-effect: non-scaling-stroke;
+      filter: url(#orbitGlow);
+      stroke-dasharray: 4 3;
+    }
+    .orbit-ring-a { stroke: url(#orbitStrokeA); }
+    .orbit-ring-b { stroke: url(#orbitStrokeB); opacity: .67; stroke-width: 1.3; }
+    .orbit-ring-c { stroke: url(#orbitStrokeA); opacity: .55; stroke-width: 1.1; }
+    .orbit-letter {
+      font-family: "Vazirmatn", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      paint-order: stroke fill;
+      stroke: rgba(255,255,255,.62);
+      stroke-width: .5px;
+    }
+    .orbit-letter-coral { fill: #e87970; }
+    .orbit-letter-teal { fill: #279f9e; }
+    .orbit-letter-violet { fill: #8d78ce; }
+
+    .portrait-card-shell {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(158px, 17vw, 194px);
+      height: clamp(310px, 35vw, 375px);
+      transform: translate(-50%, -50%);
+      z-index: 2;
     }
     .portrait-frame {
-      position: relative !important;
+      position: absolute !important;
+      inset: 0 !important;
       width: 100% !important;
-      height: clamp(300px, 34vw, 370px) !important;
-      min-height: 0 !important;
+      height: 100% !important;
       overflow: hidden !important;
       border-radius: 23px !important;
-      transform: none !important;
-      animation: none !important;
       z-index: 2 !important;
+      transform: rotateY(-5deg) rotateX(1deg) !important;
+      box-shadow: 0 24px 58px rgba(76,54,78,.2), 0 0 0 1px rgba(255,255,255,.8);
     }
     #profilePhoto {
       width: 100%;
@@ -1248,60 +1294,36 @@
       object-fit: cover;
       object-position: center 24%;
     }
-    .portrait-orbit-overlay {
+    .portrait-index {
       position: absolute !important;
-      left: -60% !important;
-      top: -25% !important;
-      width: 220% !important;
-      height: 150% !important;
-      display: block !important;
-      overflow: visible !important;
-      pointer-events: none !important;
-      z-index: 4 !important;
-      opacity: .94;
-      mix-blend-mode: multiply;
+      top: -15px !important;
+      left: -17px !important;
+      width: 54px !important;
+      height: 54px !important;
+      z-index: 5 !important;
     }
-    .portrait-orbit-line {
-      fill: none;
-      stroke: url(#portraitOrbitGradient);
-      stroke-width: 1.45;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
-      opacity: .82;
-    }
-    .portrait-orbit-line-tall { opacity: .64; stroke-width: 1.2; }
-    .portrait-orbit-glints path {
-      fill: none;
-      stroke: rgba(255,255,255,.92);
-      stroke-width: 1;
-      stroke-linecap: round;
-      stroke-dasharray: 18 280;
-      vector-effect: non-scaling-stroke;
-      opacity: .82;
-      animation: portraitOrbitGlint 9s linear infinite;
-    }
-    .portrait-orbit-glints path:nth-child(2) { animation-duration: 11s; animation-direction: reverse; }
-    .portrait-orbit-glints path:nth-child(3) { animation-duration: 13s; }
-    .portrait-orbit-glints path:nth-child(4) { animation-duration: 10s; animation-direction: reverse; }
     .portrait-caption {
       position: absolute !important;
       left: 13px !important;
       right: 13px !important;
       bottom: 17px !important;
-      z-index: 7 !important;
+      z-index: 4 !important;
       color: #fff;
       pointer-events: none;
     }
     .portrait-caption small { font-size: 7px; letter-spacing: 1px; }
     .portrait-caption strong { font-size: 9px; letter-spacing: .3px; }
-    .portrait-index { z-index: 8 !important; }
-    @keyframes portraitOrbitGlint {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -1200; }
-    }
+    .portrait-side-note { display: none !important; }
 
-    @media (min-width: 601px) {
-      .portrait-wrap { left: 50% !important; top: 50% !important; }
+    @media (max-width: 850px) and (min-width: 601px) {
+      .portrait-wrap {
+        width: clamp(300px, 39vw, 390px) !important;
+        height: clamp(370px, 48vw, 430px) !important;
+      }
+      .portrait-card-shell {
+        width: clamp(145px, 19vw, 170px);
+        height: clamp(285px, 36vw, 325px);
+      }
     }
 
     @media (max-width: 600px) {
@@ -1315,50 +1337,47 @@
         overflow: hidden !important;
       }
       .three-stage {
-        inset: 0 -19% auto -19% !important;
-        height: 360px !important;
-        z-index: 1 !important;
-        opacity: .9;
+        inset: 0 -18% auto -18% !important;
+        height: 390px !important;
+        opacity: .45 !important;
+        z-index: 0 !important;
       }
       .portrait-wrap {
         position: relative !important;
         left: auto !important;
         top: auto !important;
-        width: min(52%, 188px) !important;
-        margin: 28px auto 18px !important;
+        width: min(94vw, 390px) !important;
+        height: clamp(350px, 100vw, 405px) !important;
+        margin: 0 auto 10px !important;
         transform: none !important;
         order: -1;
         z-index: 3 !important;
       }
-      .portrait-frame {
-        width: 100% !important;
-        height: clamp(245px, 72vw, 285px) !important;
-        border-radius: 21px !important;
+      .portrait-card-shell {
+        width: min(44vw, 174px);
+        height: clamp(245px, 72vw, 290px);
       }
-      .portrait-orbit-overlay {
-        left: -60% !important;
-        top: -25% !important;
-        width: 220% !important;
-        height: 150% !important;
+      .portrait-frame {
+        border-radius: 21px !important;
+        transform: none !important;
       }
       .portrait-index {
-        width: 52px !important;
-        height: 52px !important;
-        left: -13px !important;
-        top: 13px !important;
+        top: -13px !important;
+        left: -14px !important;
+        width: 50px !important;
+        height: 50px !important;
       }
       .portrait-caption {
-        left: 12px !important;
-        right: 12px !important;
-        bottom: 14px !important;
+        left: 11px !important;
+        right: 11px !important;
+        bottom: 13px !important;
       }
       .portrait-caption small { font-size: 6px; letter-spacing: .7px; }
       .portrait-caption strong { font-size: 8px; letter-spacing: .1px; }
-      .portrait-side-note { display: none !important; }
       .hero-copy {
         order: 0;
         width: 100% !important;
-        padding: 14px 3px 0 !important;
+        padding: 10px 3px 0 !important;
         position: relative;
         z-index: 6 !important;
       }
@@ -1367,9 +1386,11 @@
       .hero-en { font-size: 11px; }
       .hero-actions { margin-top: 22px; gap: 9px; }
       .primary-btn, .quiet-btn { padding: 11px 14px; font-size: 11px; }
+      .portrait-orbit-overlay { opacity: .98; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .portrait-orbit-glints path { animation: none !important; }
+      .orbit-letter animate { display: none; }
     }
 
 </style>
@@ -1412,39 +1433,67 @@
         </div>
 
         <div class="portrait-wrap">
-          <div class="portrait-index"><b>01</b><span>THE AUTHOR</span></div>
-          <div class="portrait-frame">
-            <div class="portrait-loading" id="portraitLoading">SAEID / WORDS</div>
-            <img id="profilePhoto" alt="Portrait of Amir Saeid Dehghan">
-          </div>
-          <svg class="portrait-orbit-overlay" viewBox="0 0 460 520" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="portrait-orbit-overlay" viewBox="0 0 560 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
-              <linearGradient id="portraitOrbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ef8a78"/>
-                <stop offset="48%" stop-color="#39bdb7"/>
-                <stop offset="100%" stop-color="#a28bea"/>
+              <linearGradient id="orbitStrokeA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ef8c79"/>
+                <stop offset="48%" stop-color="#e6b56f"/>
+                <stop offset="100%" stop-color="#56bdb8"/>
               </linearGradient>
-              <filter id="portraitOrbitGlow" x="-35%" y="-35%" width="170%" height="170%">
-                <feGaussianBlur stdDeviation="1.1" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <linearGradient id="orbitStrokeB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8d8ae5"/>
+                <stop offset="52%" stop-color="#68c9c4"/>
+                <stop offset="100%" stop-color="#e9a1bc"/>
+              </linearGradient>
+              <filter id="orbitGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3" result="softGlow"/>
+                <feMerge>
+                  <feMergeNode in="softGlow"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <filter id="orbitLetterGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="4" result="letterGlow"/>
+                <feMerge>
+                  <feMergeNode in="letterGlow"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
               </filter>
             </defs>
-            <g class="portrait-orbit-lines" filter="url(#portraitOrbitGlow)">
-              <path class="portrait-orbit-line" d="M22 130 C112 32 265 48 420 150 C520 230 370 388 250 430 C110 480 -5 300 22 130"/>
-              <path class="portrait-orbit-line" d="M15 382 C105 310 140 176 215 174 S340 279 442 118"/>
-              <path class="portrait-orbit-line portrait-orbit-line-tall" d="M95 18 C195 145 80 275 190 400 S330 490 377 510"/>
-              <path class="portrait-orbit-line" d="M26 104 C130 155 145 315 240 333 S365 260 432 360"/>
+
+            <g class="orbit-rings">
+              <path id="orbitPathA" class="orbit-ring orbit-ring-a"
+                d="M 54,270 C 44,142 144,56 280,48 C 424,40 520,132 514,264 C 508,399 406,478 272,474 C 140,470 64,387 54,270 Z"/>
+              <path id="orbitPathB" class="orbit-ring orbit-ring-b"
+                d="M 78,126 C 190,25 373,48 473,166 C 572,282 477,424 329,461 C 179,498 46,390 49,252 C 50,201 59,157 78,126 Z"/>
+              <path id="orbitPathC" class="orbit-ring orbit-ring-c"
+                d="M 30,337 C 102,211 244,112 387,125 C 516,137 569,248 485,351 C 399,456 229,464 112,405 C 67,383 39,361 30,337 Z"/>
             </g>
-            <g class="portrait-orbit-glints">
-              <path d="M22 130 C112 32 265 48 420 150 C520 230 370 388 250 430 C110 480 -5 300 22 130"/>
-              <path d="M15 382 C105 310 140 176 215 174 S340 279 442 118"/>
-              <path d="M95 18 C195 145 80 275 190 400 S330 490 377 510"/>
-              <path d="M26 104 C130 155 145 315 240 333 S365 260 432 360"/>
+
+            <g class="orbit-letter orbit-letter-coral" filter="url(#orbitLetterGlow)">
+              <text text-anchor="middle"><textPath href="#orbitPathA" startOffset="7%">ش<animate attributeName="startOffset" from="7%" to="97%" dur="27s" repeatCount="indefinite"/></textPath></text>
+              <text text-anchor="middle"><textPath href="#orbitPathB" startOffset="48%">ج<animate attributeName="startOffset" from="48%" to="138%" dur="32s" repeatCount="indefinite"/></textPath></text>
+            </g>
+            <g class="orbit-letter orbit-letter-teal" filter="url(#orbitLetterGlow)">
+              <text text-anchor="middle"><textPath href="#orbitPathA" startOffset="56%">ن<animate attributeName="startOffset" from="56%" to="146%" dur="30s" repeatCount="indefinite"/></textPath></text>
+              <text text-anchor="middle"><textPath href="#orbitPathC" startOffset="24%">و<animate attributeName="startOffset" from="24%" to="114%" dur="25s" repeatCount="indefinite"/></textPath></text>
+            </g>
+            <g class="orbit-letter orbit-letter-violet" filter="url(#orbitLetterGlow)">
+              <text text-anchor="middle"><textPath href="#orbitPathB" startOffset="78%">م<animate attributeName="startOffset" from="78%" to="168%" dur="35s" repeatCount="indefinite"/></textPath></text>
+              <text text-anchor="middle"><textPath href="#orbitPathC" startOffset="68%">ع<animate attributeName="startOffset" from="68%" to="158%" dur="29s" repeatCount="indefinite"/></textPath></text>
             </g>
           </svg>
-          <div class="portrait-caption">
-            <small>THE PERSON BEHIND THE WORDS</small>
-            <strong>AMIR SAEID DEHGHAN</strong>
+
+          <div class="portrait-card-shell">
+            <div class="portrait-index"><b>01</b><span>THE AUTHOR</span></div>
+            <div class="portrait-frame">
+              <div class="portrait-loading" id="portraitLoading">SAEID / WORDS</div>
+              <img id="profilePhoto" alt="Portrait of Amir Saeid Dehghan">
+              <div class="portrait-caption">
+                <small>THE PERSON BEHIND THE WORDS</small>
+                <strong>AMIR SAEID DEHGHAN</strong>
+              </div>
+            </div>
           </div>
           <span class="portrait-side-note">A LITTLE PIECE OF MY WORLD</span>
         </div>
@@ -1843,46 +1892,7 @@
       const pinkLight = new THREE.PointLight(0xff8eaa, 1.7, 18);
       pinkLight.position.set(1, -3, -2); scene.add(pinkLight);
 
-      // Keep the orbital rings as an open frame for the portrait; remove the central crystal/sphere.
-      const core = new THREE.Group(); universe.add(core);
-
-      const ringColors = [0xff9675,0x48c9c0,0xffcf67,0xb497ff];
-      const rings = [];
-      for (let i=0;i<4;i++) {
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(2.02 + i*.12,.009 + (i%2)*.003,12,180),
-          new THREE.MeshBasicMaterial({color:ringColors[i],transparent:true,opacity:.58 - i*.07})
-        );
-        ring.rotation.set(.5 + i*.43, .22 + i*.58, i*.55);
-        ring.scale.set(1.15, .78 + i*.08, 1);
-        core.add(ring); rings.push(ring);
-      }
-
-
-
-      // The central 3D dust sphere is intentionally removed; the portrait occupies this space.
-
-
-
-      // Persian glyphs orbit the object as tiny 3D typographic sculptures.
-      const glyphs = ["ع","ش","ن","م","ج","ز","د","و"];
-      const glyphSprites = [];
-      glyphs.forEach(function(letter,index) {
-        const face = document.createElement("canvas"); face.width=128; face.height=128;
-        const ctx = face.getContext("2d");
-        ctx.clearRect(0,0,128,128);
-        ctx.font = "700 78px Vazirmatn, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-        ctx.shadowColor = index%2 ? "#39bdb7" : "#ef7968"; ctx.shadowBlur=22;
-        ctx.fillStyle = index%2 ? "rgba(33,151,145,.96)" : "rgba(225,105,88,.96)";
-        ctx.fillText(letter,64,68);
-        const texture = new THREE.CanvasTexture(face);
-        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false,opacity:.88}));
-        const angle = index/glyphs.length*Math.PI*2;
-        const radius = 2.65 + (index%3)*.28;
-        sprite.position.set(Math.cos(angle)*radius,Math.sin(angle)*radius*.72,Math.sin(index*2)*.72);
-        sprite.scale.set(.36,.36,1);
-        universe.add(sprite); glyphSprites.push({sprite,angle,radius,index});
-      });
+      // Legacy Three.js orbit rings and glyph sprites removed; the portrait now owns a dedicated SVG orbit system.
 
       const backPointsGeo = new THREE.BufferGeometry();
       const backPositions = new Float32Array(180*3);
@@ -1915,17 +1925,6 @@
         const t=clock.getElapsedTime();
         pointerX += (targetX-pointerX)*.025;
         pointerY += (targetY-pointerY)*.025;
-        core.rotation.y = (reduceMotion?0:t*.11) + pointerX*.55;
-        core.rotation.x = (reduceMotion?0:Math.sin(t*.22)*.12) + pointerY*.35;
-        rings.forEach(function(ring,i) {
-          if (!reduceMotion) ring.rotation.z += (i%2 ? -1 : 1)*(.0007+i*.00012);
-        });
-        glyphSprites.forEach(function(item) {
-          const a=item.angle + (reduceMotion?0:t*.045*(item.index%2?1:-1));
-          item.sprite.position.x=Math.cos(a)*item.radius;
-          item.sprite.position.y=Math.sin(a)*item.radius*.72;
-          item.sprite.material.rotation=Math.sin(t*.35+item.index)*.12;
-        });
         camera.position.x=pointerX*.35;
         camera.position.y=-pointerY*.25;
         camera.lookAt(0,0,0);
