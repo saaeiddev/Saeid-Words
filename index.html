@@ -871,6 +871,100 @@
       .card-icon3d,.icon-orbit,.icon-glyph,.icon-spark { animation:none !important; }
     }
 
+
+    /* ── PORTRAIT AT THE HEART OF THE PERSIAN ORBITS ── */
+    @media (min-width:851px) {
+      .hero {
+        min-height:700px;
+        position:relative;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        align-items:center;
+        isolation:isolate;
+      }
+      .three-stage {
+        inset:-7% -5% -5%;
+        z-index:1;
+        opacity:.96;
+        mask-image:linear-gradient(90deg,transparent 0%,black 10%,black 90%,transparent 100%);
+      }
+      .hero-copy {
+        grid-column:1;
+        grid-row:1;
+        justify-self:start;
+        width:68%;
+        max-width:440px;
+        position:relative;
+        z-index:4;
+      }
+      .portrait-wrap {
+        position:absolute;
+        left:50%;
+        top:50%;
+        width:min(29.5%,365px);
+        z-index:3;
+        transform:translate(-50%,-50%);
+        animation:portraitCenteredHover 7s ease-in-out infinite;
+      }
+      .portrait-frame {
+        height:clamp(370px,36vw,445px);
+        transform:rotateY(-4deg) rotateX(1deg);
+      }
+    }
+    @keyframes portraitCenteredHover {
+      0%,100% { transform:translate(-50%,-50%) rotateZ(0deg); }
+      50% { transform:translate(-50%,calc(-50% - 8px)) rotateZ(.35deg); }
+    }
+    @media (max-width:850px) {
+      .hero {
+        display:flex;
+        flex-direction:column-reverse;
+        align-items:stretch;
+        gap:30px;
+        min-height:0;
+        padding:48px 0 55px;
+        overflow:hidden;
+      }
+      .three-stage {
+        inset:0 -20% auto -20%;
+        height:455px;
+        opacity:.78;
+        mask-image:linear-gradient(to bottom,black 0%,black 76%,transparent 100%);
+      }
+      .portrait-wrap {
+        position:relative;
+        left:auto;
+        top:auto;
+        width:min(72%,330px);
+        margin:0 auto;
+        transform:none;
+        animation:portraitMobileHover 7s ease-in-out infinite;
+      }
+      .portrait-frame {
+        height:410px;
+        transform:none;
+      }
+      .hero-copy {
+        width:100%;
+        max-width:620px;
+        margin:0 auto;
+        z-index:4;
+      }
+    }
+    @keyframes portraitMobileHover {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-7px); }
+    }
+    @media (max-width:600px) {
+      .hero { padding:30px 0 44px; gap:27px; }
+      .three-stage { inset:0 -28% auto -28%; height:420px; opacity:.72; }
+      .portrait-wrap { width:min(78%,320px); }
+      .portrait-frame { height:385px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .portrait-wrap { animation:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1307,7 +1401,7 @@
       const camera = new THREE.PerspectiveCamera(36, 1, .1, 100);
       camera.position.set(0, 0, 10.5);
       const universe = new THREE.Group();
-      universe.position.set(.35, -.05, 0);
+      universe.position.set(0, 0, 0);
       scene.add(universe);
       scene.add(new THREE.AmbientLight(0xffe7c2, 1.05));
       const keyLight = new THREE.PointLight(0xffa66f, 3.4, 25);
@@ -1317,24 +1411,8 @@
       const pinkLight = new THREE.PointLight(0xff8eaa, 1.7, 18);
       pinkLight.position.set(1, -3, -2); scene.add(pinkLight);
 
+      // Keep the orbital rings as an open frame for the portrait; remove the central crystal/sphere.
       const core = new THREE.Group(); universe.add(core);
-      const crystalGeo = new THREE.IcosahedronGeometry(1.26, 3);
-      const crystalMat = new THREE.MeshPhysicalMaterial({
-        color:0xb6a3ff, metalness:.32, roughness:.16, transmission:.54, thickness:1.8,
-        transparent:true, opacity:.58, clearcoat:1, clearcoatRoughness:.08,
-        emissive:0x65458f, emissiveIntensity:.42
-      });
-      const crystal = new THREE.Mesh(crystalGeo, crystalMat); core.add(crystal);
-      const wire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.34, 2),
-        new THREE.MeshBasicMaterial({color:0xffd88b,wireframe:true,transparent:true,opacity:.2})
-      );
-      core.add(wire);
-      const inner = new THREE.Mesh(
-        new THREE.OctahedronGeometry(.66, 1),
-        new THREE.MeshPhysicalMaterial({color:0x54d8cb,metalness:.6,roughness:.18,transparent:true,opacity:.58,emissive:0x175e69,emissiveIntensity:.6,clearcoat:1})
-      );
-      core.add(inner);
 
       const ringColors = [0xff9675,0x48c9c0,0xffcf67,0xb497ff];
       const rings = [];
@@ -1348,11 +1426,7 @@
         core.add(ring); rings.push(ring);
       }
 
-      const halo = new THREE.Mesh(
-        new THREE.SphereGeometry(2.52,48,32),
-        new THREE.MeshBasicMaterial({color:0xffa6bd,side:THREE.BackSide,transparent:true,opacity:.055})
-      );
-      core.add(halo);
+
 
       // Tiny luminous dust around the central word crystal.
       const particleCount = 1050;
@@ -1429,10 +1503,6 @@
         pointerY += (targetY-pointerY)*.025;
         core.rotation.y = (reduceMotion?0:t*.11) + pointerX*.55;
         core.rotation.x = (reduceMotion?0:Math.sin(t*.22)*.12) + pointerY*.35;
-        crystal.rotation.y += reduceMotion?0:.0019;
-        crystal.rotation.x += reduceMotion?0:.0008;
-        inner.rotation.x += reduceMotion?0:.003;
-        inner.rotation.y -= reduceMotion?0:.002;
         rings.forEach(function(ring,i) {
           if (!reduceMotion) ring.rotation.z += (i%2 ? -1 : 1)*(.0007+i*.00012);
         });
