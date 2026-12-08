@@ -1213,6 +1213,165 @@
       .portrait-caption { z-index: 7; }
     }
 
+
+    /* FINAL PORTRAIT ORBIT COMPOSITION — SINGLE SOURCE OF TRUTH */
+    .hero { position: relative !important; isolation: isolate; }
+    .three-stage { z-index: 1 !important; }
+    .hero-copy { position: relative; z-index: 6 !important; }
+
+    .portrait-wrap {
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      width: clamp(154px, 16vw, 190px) !important;
+      margin: 0 !important;
+      transform: translate(-50%, -50%) !important;
+      animation: none !important;
+      overflow: visible !important;
+      z-index: 3 !important;
+      filter: drop-shadow(0 22px 38px rgba(88,68,108,.2));
+    }
+    .portrait-frame {
+      position: relative !important;
+      width: 100% !important;
+      height: clamp(300px, 34vw, 370px) !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      border-radius: 23px !important;
+      transform: none !important;
+      animation: none !important;
+      z-index: 2 !important;
+    }
+    #profilePhoto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+    }
+    .portrait-orbit-overlay {
+      position: absolute !important;
+      left: -60% !important;
+      top: -25% !important;
+      width: 220% !important;
+      height: 150% !important;
+      display: block !important;
+      overflow: visible !important;
+      pointer-events: none !important;
+      z-index: 4 !important;
+      opacity: .94;
+      mix-blend-mode: multiply;
+    }
+    .portrait-orbit-line {
+      fill: none;
+      stroke: url(#portraitOrbitGradient);
+      stroke-width: 1.45;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      opacity: .82;
+    }
+    .portrait-orbit-line-tall { opacity: .64; stroke-width: 1.2; }
+    .portrait-orbit-glints path {
+      fill: none;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-dasharray: 18 280;
+      vector-effect: non-scaling-stroke;
+      opacity: .82;
+      animation: portraitOrbitGlint 9s linear infinite;
+    }
+    .portrait-orbit-glints path:nth-child(2) { animation-duration: 11s; animation-direction: reverse; }
+    .portrait-orbit-glints path:nth-child(3) { animation-duration: 13s; }
+    .portrait-orbit-glints path:nth-child(4) { animation-duration: 10s; animation-direction: reverse; }
+    .portrait-caption {
+      position: absolute !important;
+      left: 13px !important;
+      right: 13px !important;
+      bottom: 17px !important;
+      z-index: 7 !important;
+      color: #fff;
+      pointer-events: none;
+    }
+    .portrait-caption small { font-size: 7px; letter-spacing: 1px; }
+    .portrait-caption strong { font-size: 9px; letter-spacing: .3px; }
+    .portrait-index { z-index: 8 !important; }
+    @keyframes portraitOrbitGlint {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -1200; }
+    }
+
+    @media (min-width: 601px) {
+      .portrait-wrap { left: 50% !important; top: 50% !important; }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        min-height: 0 !important;
+        padding: 18px 0 42px !important;
+        gap: 0 !important;
+        overflow: hidden !important;
+      }
+      .three-stage {
+        inset: 0 -19% auto -19% !important;
+        height: 360px !important;
+        z-index: 1 !important;
+        opacity: .9;
+      }
+      .portrait-wrap {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: min(52%, 188px) !important;
+        margin: 28px auto 18px !important;
+        transform: none !important;
+        order: -1;
+        z-index: 3 !important;
+      }
+      .portrait-frame {
+        width: 100% !important;
+        height: clamp(245px, 72vw, 285px) !important;
+        border-radius: 21px !important;
+      }
+      .portrait-orbit-overlay {
+        left: -60% !important;
+        top: -25% !important;
+        width: 220% !important;
+        height: 150% !important;
+      }
+      .portrait-index {
+        width: 52px !important;
+        height: 52px !important;
+        left: -13px !important;
+        top: 13px !important;
+      }
+      .portrait-caption {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 14px !important;
+      }
+      .portrait-caption small { font-size: 6px; letter-spacing: .7px; }
+      .portrait-caption strong { font-size: 8px; letter-spacing: .1px; }
+      .portrait-side-note { display: none !important; }
+      .hero-copy {
+        order: 0;
+        width: 100% !important;
+        padding: 14px 3px 0 !important;
+        position: relative;
+        z-index: 6 !important;
+      }
+      .hero h1 { font-size: clamp(38px, 11vw, 46px); }
+      .hero-lead { font-size: 13px; line-height: 2; }
+      .hero-en { font-size: 11px; }
+      .hero-actions { margin-top: 22px; gap: 9px; }
+      .primary-btn, .quiet-btn { padding: 11px 14px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portrait-orbit-glints path { animation: none !important; }
+    }
+
 </style>
 </head>
 <body>
@@ -1257,11 +1416,6 @@
           <div class="portrait-frame">
             <div class="portrait-loading" id="portraitLoading">SAEID / WORDS</div>
             <img id="profilePhoto" alt="Portrait of Amir Saeid Dehghan">
-
-            <div class="portrait-caption">
-              <small>THE PERSON BEHIND THE WORDS</small>
-              <strong>AMIR SAEID DEHGHAN</strong>
-            </div>
           </div>
           <svg class="portrait-orbit-overlay" viewBox="0 0 460 520" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -1271,7 +1425,7 @@
                 <stop offset="100%" stop-color="#a28bea"/>
               </linearGradient>
               <filter id="portraitOrbitGlow" x="-35%" y="-35%" width="170%" height="170%">
-                <feGaussianBlur stdDeviation="1.25" result="blur"/>
+                <feGaussianBlur stdDeviation="1.1" result="blur"/>
                 <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
             </defs>
@@ -1288,6 +1442,10 @@
               <path d="M26 104 C130 155 145 315 240 333 S365 260 432 360"/>
             </g>
           </svg>
+          <div class="portrait-caption">
+            <small>THE PERSON BEHIND THE WORDS</small>
+            <strong>AMIR SAEID DEHGHAN</strong>
+          </div>
           <span class="portrait-side-note">A LITTLE PIECE OF MY WORLD</span>
         </div>
       </section>
