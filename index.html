@@ -1055,6 +1055,19 @@
       }
     }
 
+
+    /* ── DEPTH ORDER: LET THE ORBITAL LETTERS PASS IN FRONT OF THE PORTRAIT ── */
+    @media (min-width: 601px) {
+      .three-stage { z-index: 4; }
+      .portrait-wrap { z-index: 2; }
+      .hero-copy { z-index: 6; }
+    }
+    @media (max-width: 600px) {
+      .three-stage { z-index: 4; }
+      .portrait-wrap { z-index: 2; }
+      .hero-copy { z-index: 6; }
+    }
+
   </style>
 </head>
 <body>
