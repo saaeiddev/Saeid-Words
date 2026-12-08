@@ -1056,16 +1056,51 @@
     }
 
 
-    /* ── DEPTH ORDER: LET THE ORBITAL LETTERS PASS IN FRONT OF THE PORTRAIT ── */
-    @media (min-width: 601px) {
-      .three-stage { z-index: 4; }
-      .portrait-wrap { z-index: 2; }
-      .hero-copy { z-index: 6; }
+    /* ── TRUE DEPTH COMPOSITION: REAR ORBITS + FOREGROUND STRANDS ── */
+    .three-stage { z-index: 1 !important; }
+    .portrait-wrap { z-index: 3 !important; }
+    .hero-copy { z-index: 6 !important; }
+    .portrait-frame { position: relative; isolation: isolate; }
+    .portrait-orbit-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      opacity: .9;
+      mix-blend-mode: screen;
     }
-    @media (max-width: 600px) {
-      .three-stage { z-index: 4; }
-      .portrait-wrap { z-index: 2; }
-      .hero-copy { z-index: 6; }
+    .portrait-orbit-line {
+      fill: none;
+      stroke: url(#portraitOrbitGradient);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      opacity: .78;
+    }
+    .portrait-orbit-line-tall { opacity: .58; stroke-width: 1.15; }
+    .portrait-orbit-glints path {
+      fill: none;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 1.05;
+      stroke-linecap: round;
+      stroke-dasharray: 17 235;
+      vector-effect: non-scaling-stroke;
+      opacity: .78;
+      animation: portraitOrbitGlint 8s linear infinite;
+    }
+    .portrait-orbit-glints path:nth-child(2) { animation-duration: 10s; animation-direction: reverse; }
+    .portrait-orbit-glints path:nth-child(3) { animation-duration: 12s; }
+    .portrait-caption { z-index: 5; }
+    @keyframes portraitOrbitGlint {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -1008; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portrait-orbit-glints path { animation: none; }
     }
 
   </style>
@@ -1112,6 +1147,29 @@
           <div class="portrait-frame">
             <div class="portrait-loading" id="portraitLoading">SAEID / WORDS</div>
             <img id="profilePhoto" alt="Portrait of Amir Saeid Dehghan">
+            <svg class="portrait-orbit-overlay" viewBox="0 0 220 420" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="portraitOrbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ef8a78"/>
+                  <stop offset="48%" stop-color="#39bdb7"/>
+                  <stop offset="100%" stop-color="#a28bea"/>
+                </linearGradient>
+                <filter id="portraitOrbitGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="1.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g class="portrait-orbit-lines" filter="url(#portraitOrbitGlow)">
+                <path class="portrait-orbit-line" d="M-30 112 C27 25 121 18 250 129"/>
+                <path class="portrait-orbit-line" d="M-30 290 C39 201 142 205 252 310"/>
+                <path class="portrait-orbit-line portrait-orbit-line-tall" d="M54 -28 C145 74 52 166 144 248 S171 356 197 448"/>
+              </g>
+              <g class="portrait-orbit-glints">
+                <path d="M-30 112 C27 25 121 18 250 129"/>
+                <path d="M-30 290 C39 201 142 205 252 310"/>
+                <path d="M54 -28 C145 74 52 166 144 248 S171 356 197 448"/>
+              </g>
+            </svg>
             <div class="portrait-caption">
               <small>THE PERSON BEHIND THE WORDS</small>
               <strong>AMIR SAEID DEHGHAN</strong>
